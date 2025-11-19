@@ -7,17 +7,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>聖經書卷分層式學習 App</title>
-    <!-- Load Tailwind CSS for modern, responsive styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
             --bg-color: #f8f9fa;
             --text-color: #2c3e50;
-            --card-bg: #ffffff;
-            --shadow: 0 4px 6px rgba(0,0,0,0.1);
-            --modal-overlay: rgba(0, 0, 0, 0.75);
             --ot-color: #3498db;
             --nt-color: #2ecc71;
+            --modal-overlay: rgba(0, 0, 0, 0.75);
         }
 
         body {
@@ -27,118 +24,68 @@
             min-height: 100vh;
         }
 
-        /* Utility classes for smooth transitions */
-        .transition-all-fast {
-            transition: all 0.2s ease-in-out;
-        }
+        .transition-all-fast { transition: all 0.2s ease-in-out; }
 
-        /* Modal Specific Styles */
+        /* Modal Styles */
         .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--modal-overlay);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-            padding: 20px;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s; padding: 20px;
         }
-
-        .modal-overlay.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
+        .modal-overlay.open { opacity: 1; visibility: visible; }
         .modal-content {
-            background: white;
-            width: 100%;
-            max-width: 768px;
-            max-height: 90vh;
-            border-radius: 12px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            overflow: hidden;
-            transform: scale(0.95);
-            transition: transform 0.3s;
+            background: white; width: 100%; max-width: 800px; max-height: 90vh;
+            border-radius: 12px; display: flex; flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); overflow: hidden;
+            transform: scale(0.95); transition: transform 0.3s;
         }
-
-        .modal-overlay.open .modal-content {
-            transform: scale(1);
-        }
-
-        .modal-header {
-            padding: 16px 20px;
-            color: white;
-            flex-shrink: 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-body {
-            padding: 20px;
-            overflow-y: auto;
-            line-height: 1.6;
-            color: #444;
-            flex-grow: 1;
-        }
-
+        .modal-overlay.open .modal-content { transform: scale(1); }
+        .modal-header { padding: 16px 20px; color: white; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { padding: 25px; overflow-y: auto; line-height: 1.7; color: #444; flex-grow: 1; }
+        
+        .detail-section { margin-bottom: 24px; }
         .detail-title {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: var(--text-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 5px;
-            margin-top: 20px;
-            margin-bottom: 10px;
+            font-size: 1.15rem; font-weight: 800; color: #2c3e50;
+            border-left: 4px solid #e74c3c; padding-left: 10px; margin-bottom: 12px;
         }
+        .detail-content { white-space: pre-wrap; font-size: 1rem; text-align: justify; }
+        .detail-content strong { color: #e74c3c; font-weight: 700; }
+        
+        /* Custom Scrollbar */
+        .modal-body::-webkit-scrollbar { width: 8px; }
+        .modal-body::-webkit-scrollbar-track { background: #f1f1f1; }
+        .modal-body::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        .modal-body::-webkit-scrollbar-thumb:hover { background: #555; }
     </style>
 </head>
 <body class="p-4 sm:p-8">
 
     <div id="app-container" class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl p-4 sm:p-6 transition-all-fast">
-
         <header class="mb-6 border-b pb-3">
-            <div id="breadcrumb" class="text-sm text-gray-500 mb-2 min-h-[1.25rem]">
-                <!-- Breadcrumbs injected here -->
-            </div>
+            <div id="breadcrumb" class="text-sm text-gray-500 mb-2 min-h-[1.25rem]"></div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 text-center">聖經書卷學習導覽</h1>
         </header>
-        
-        <div id="content" class="min-h-[400px]">
-            <!-- Dynamic content injected here -->
-        </div>
-
+        <div id="content" class="min-h-[400px]"></div>
     </div>
-    
-    <!-- Tooltip (Not strictly needed for hierarchical) and Footer can be added later -->
 
-    <!-- Modal Structure -->
+    <!-- Modal -->
     <div class="modal-overlay" id="detail-modal">
         <div class="modal-content">
             <div class="modal-header" id="modal-header">
                 <div class="flex items-center">
                     <h3 class="text-xl font-bold" id="m-title">書卷名稱</h3>
-                    <span class="text-sm ml-3 px-3 py-1 rounded-full bg-white bg-opacity-30" id="m-category">分類</span>
+                    <span class="text-sm ml-3 px-3 py-1 rounded-full bg-white bg-opacity-25" id="m-category">分類</span>
                 </div>
-                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <button class="close-btn text-2xl hover:text-gray-200" onclick="closeModal()">&times;</button>
             </div>
-            <div class="modal-body" id="m-body">
-                <!-- Content injected via JS -->
-            </div>
+            <div class="modal-body" id="m-body"></div>
         </div>
     </div>
 
     <script>
-        // --- Data Configuration (Simplified for new view) ---
+        // --- 1. Data Structure ---
         const categories = {
             ot_law: { name: "摩西五經", short: "摩西五經", color: "#3498db" },      
             ot_history: { name: "歷史書 (舊約)", short: "舊約歷史", color: "#2ecc71" },    
@@ -153,69 +100,229 @@
         };
 
         const books = [
-            // OT Law
             { n: "創世記", a: "創", c: "ot_law" }, { n: "出埃及記", a: "出", c: "ot_law" },
             { n: "利未記", a: "利", c: "ot_law" }, { n: "民數記", a: "民", c: "ot_law" },
             { n: "申命記", a: "申", c: "ot_law" },
-            // OT History
             { n: "約書亞記", a: "書", c: "ot_history" }, { n: "士師記", a: "士", c: "ot_history" },
             { n: "路得記", a: "得", c: "ot_history" }, { n: "撒母耳記上", a: "撒上", c: "ot_history" },
             { n: "撒母耳記下", a: "撒下", c: "ot_history" }, { n: "列王紀上", a: "王上", c: "ot_history" },
             { n: "列王紀下", a: "王下", c: "ot_history" }, { n: "歷代志上", a: "代上", c: "ot_history" },
             { n: "歷代志下", a: "代下", c: "ot_history" }, { n: "以斯拉記", a: "拉", c: "ot_history", sub: "被擄後" },
             { n: "尼希米記", a: "尼", c: "ot_history", sub: "被擄後" }, { n: "以斯帖記", a: "斯", c: "ot_history", sub: "被擄後" },
-            // OT Poetry
             { n: "約伯記", a: "伯", c: "ot_poetry" }, { n: "詩篇", a: "詩", c: "ot_poetry" },
             { n: "箴言", a: "箴", c: "ot_poetry" }, { n: "傳道書", a: "傳", c: "ot_poetry" },
             { n: "雅歌", a: "歌", c: "ot_poetry" },
-            // Major Prophets
             { n: "以賽亞書", a: "賽", c: "ot_major" }, { n: "耶利米書", a: "耶", c: "ot_major" },
             { n: "耶利米哀歌", a: "哀", c: "ot_major" }, { n: "以西結書", a: "結", c: "ot_major", sub: "被擄期" },
             { n: "但以理書", a: "但", c: "ot_major", sub: "被擄期" },
-            // Minor Prophets
             { n: "何西阿書", a: "何", c: "ot_minor" }, { n: "約珥書", a: "珥", c: "ot_minor" },
             { n: "阿摩司書", a: "摩", c: "ot_minor" }, { n: "俄巴底亞書", a: "俄", c: "ot_minor" },
             { n: "約拿書", a: "拿", c: "ot_minor" }, { n: "彌迦書", a: "彌", c: "ot_minor" },
             { n: "那鴻書", a: "鴻", c: "ot_minor" }, { n: "哈巴谷書", a: "哈", c: "ot_minor" },
             { n: "西番雅書", a: "番", c: "ot_minor" }, { n: "哈該書", a: "該", c: "ot_minor", sub: "被擄後" },
             { n: "撒迦利亞書", a: "亞", c: "ot_minor", sub: "被擄後" }, { n: "瑪拉基書", a: "瑪", c: "ot_minor", sub: "被擄後" },
-            // NT Gospels
             { n: "馬太福音", a: "太", c: "nt_gospel" }, { n: "馬可福音", a: "可", c: "nt_gospel" },
             { n: "路加福音", a: "路", c: "nt_gospel" }, { n: "約翰福音", a: "約", c: "nt_gospel" },
-            // NT History
             { n: "使徒行傳", a: "徒", c: "nt_history" },
-            // Pauline Epistles
-            { n: "羅馬書", a: "羅", c: "nt_pauline" }, 
-            { n: "哥林多前書", a: "林前", c: "nt_pauline" },
-            { n: "哥林多後書", a: "林後", c: "nt_pauline" }, 
-            { n: "加拉太書", a: "加", c: "nt_pauline" },
-            { n: "以弗所書", a: "弗", c: "nt_pauline", sub: "監獄" }, 
-            { n: "腓立比書", a: "腓", c: "nt_pauline", sub: "監獄" },
-            { n: "歌羅西書", a: "西", c: "nt_pauline", sub: "監獄" }, 
-            { n: "帖撒羅尼迦前書", a: "帖前", c: "nt_pauline" },
-            { n: "帖撒羅尼迦後書", a: "帖後", c: "nt_pauline" }, 
-            { n: "提摩太前書", a: "提前", c: "nt_pauline", sub: "教牧" },
-            { n: "提摩太後書", a: "提後", c: "nt_pauline", sub: "教牧" }, 
-            { n: "提多書", a: "多", c: "nt_pauline", sub: "教牧" },
+            { n: "羅馬書", a: "羅", c: "nt_pauline" }, { n: "哥林多前書", a: "林前", c: "nt_pauline" },
+            { n: "哥林多後書", a: "林後", c: "nt_pauline" }, { n: "加拉太書", a: "加", c: "nt_pauline" },
+            { n: "以弗所書", a: "弗", c: "nt_pauline", sub: "監獄" }, { n: "腓立比書", a: "腓", c: "nt_pauline", sub: "監獄" },
+            { n: "歌羅西書", a: "西", c: "nt_pauline", sub: "監獄" }, { n: "帖撒羅尼迦前書", a: "帖前", c: "nt_pauline" },
+            { n: "帖撒羅尼迦後書", a: "帖後", c: "nt_pauline" }, { n: "提摩太前書", a: "提前", c: "nt_pauline", sub: "教牧" },
+            { n: "提摩太後書", a: "提後", c: "nt_pauline", sub: "教牧" }, { n: "提多書", a: "多", c: "nt_pauline", sub: "教牧" },
             { n: "腓利門書", a: "門", c: "nt_pauline", sub: "監獄" },
-            // General Epistles
-            { n: "希伯來書", a: "來", c: "nt_general" }, 
-            { n: "雅各書", a: "雅", c: "nt_general" },
-            { n: "彼得前書", a: "彼前", c: "nt_general" }, 
-            { n: "彼得後書", a: "彼後", c: "nt_general" },
-            { n: "約翰一書", a: "約一", c: "nt_general" }, 
-            { n: "約翰二書", a: "約二", c: "nt_general" },
-            { n: "約翰三書", a: "約三", c: "nt_general" }, 
-            { n: "猶大書", a: "猶", c: "nt_general" },
-            // NT Prophecy
+            { n: "希伯來書", a: "來", c: "nt_general" }, { n: "雅各書", a: "雅", c: "nt_general" },
+            { n: "彼得前書", a: "彼前", c: "nt_general" }, { n: "彼得後書", a: "彼後", c: "nt_general" },
+            { n: "約翰一書", a: "約一", c: "nt_general" }, { n: "約翰二書", a: "約二", c: "nt_general" },
+            { n: "約翰三書", a: "約三", c: "nt_general" }, { n: "猶大書", a: "猶", c: "nt_general" },
             { n: "啟示錄", a: "啟", c: "nt_prophecy" }
         ];
 
-        // --- View State Management ---
+        // --- 2. Detailed Database (Expanded) ---
+        const bookDetails = {
+            // --- 摩西五經 ---
+            "創世記": {
+                theme: "萬物的起源與神揀選的開始。",
+                background: "摩西寫於曠野漂流時期。面對周圍敬拜多神的迦南文化，摩西教導新一代以色列人：耶和華是獨一的創造主，也是信守與亞伯拉罕之約的神。",
+                outline: "1. 上古歷史 (1:1-11:32)：創造、墮落、洪水、巴別塔。\n2. 亞伯拉罕生平 (12:1-25:18)：呼召與立約。\n3. 以撒生平 (25:19-26:35)：承接應許。\n4. 雅各生平 (27:1-36:43)：以色列十二支派起源。\n5. 約瑟生平 (37:1-50:26)：神保守選民於埃及。",
+                conclusion: "從「起初神創造」到「棺材停在埃及」，啟示了人的敗壞與神救贖計畫的展開。"
+            },
+            "出埃及記": {
+                theme: "救贖、立約與神的同在。",
+                background: "以色列人在埃及受奴役，神興起摩西將他們救出。背景涉及埃及強大的帝國勢力與法老的剛硬。重點在於西奈山之約與會幕的建立。",
+                outline: "1. 在埃及為奴與神興起摩西 (1:1-4:31)\n2. 十災與逾越節 (5:1-13:16)\n3. 過紅海與曠野路 (13:17-18:27)\n4. 西奈山立約與十誡 (19:1-24:18)\n5. 會幕的啟示與建造 (25:1-40:38)",
+                conclusion: "神將百姓從為奴之家領出來，目的是要他們成為祭司的國度，並藉著會幕住在他們中間。"
+            },
+            // --- 新約：福音書 ---
+            "馬太福音": {
+                theme: "耶穌是彌賽亞，天國的君王。",
+                background: "作者馬太（稅吏），主要對象是猶太人。書中引用超過60次舊約經文，證明耶穌應驗了先知的預言，是合法的大衛子孫。",
+                outline: "1. 王的降生與預備 (1:1-4:25)\n2. **登山寶訓** (5:1-7:29)\n3. 權能與差遣 (8:1-10:42)\n4. 天國的比喻 (11:1-13:52)\n5. 教會生活與寬恕 (13:53-18:35)\n6. 衝突與末世預言 (19:1-25:46)\n7. 受難與復活 (26:1-28:20)",
+                conclusion: "以「大使命」結束，君王擁有天上地下權柄，差派門徒使萬民作門徒。"
+            },
+            "馬可福音": {
+                theme: "耶穌是受苦的僕人。",
+                background: "相傳是彼得的口述，由馬可記錄。對象是羅馬人，強調耶穌的「行動」多於「言論」，常用「隨即」、「立刻」。背景是受逼迫的羅馬教會。",
+                outline: "1. 僕人的服事與神蹟 (1:1-8:26)\n2. 往耶路撒冷的路：預言受難 (8:27-10:52)\n3. 耶路撒冷的衝突 (11:1-13:37)\n4. 僕人的受難與復活 (14:1-16:20)",
+                conclusion: "人子來不是要受人的服事，乃是要服事人，並且要捨命作多人的贖價。"
+            },
+            "路加福音": {
+                theme: "耶穌是完美的人子，尋找拯救失喪的人。",
+                background: "作者路加是醫生，寫給希臘人（提阿非羅）。強調耶穌的人性、對貧窮人、婦女及外邦人的關懷。",
+                outline: "1. 人子的降生與預備 (1:1-4:13)\n2. 加利利的事工 (4:14-9:50)\n3. **往耶路撒冷的旅程** (9:51-19:27)：大量獨有的比喻（好撒瑪利亞人、浪子）。\n4. 耶路撒冷受難與復活 (19:28-24:53)",
+                conclusion: "救恩是為萬民預備的，人子來為要尋找、拯救失喪的人。"
+            },
+            "約翰福音": {
+                theme: "耶穌是神的兒子，叫人信祂得生命。",
+                background: "寫於第一世紀末，當時諾斯底主義（否認耶穌肉身）異端興起。約翰強調耶穌的神性（道成肉身）。",
+                outline: "1. 道成肉身的序言 (1:1-18)\n2. 神蹟之書 (1:19-12:50)：七個神蹟。\n3. 榮耀之書 (13:1-20:31)：最後晚餐、臨別講論、受難復活。\n4. 附錄：提比哩亞海邊 (21:1-25)",
+                conclusion: "但記這些事，要叫你們信耶穌是基督，是神的兒子，並且叫你們信了他，就可以因他的名得生命。"
+            },
+            "使徒行傳": {
+                theme: "聖靈藉著教會，將福音從耶路撒冷傳到地極。",
+                background: "路加福音的續集。記載聖靈降臨後，教會如何克服種族偏見（猶太人vs外邦人）與政治逼迫，將福音廣傳。",
+                outline: "1. 在耶路撒冷的見證 (1:1-7:60)\n2. 在猶太全地和撒馬利亞 (8:1-12:25)\n3. 直到地極：保羅的三次宣教旅程 (13:1-21:16)\n4. 保羅的受審與羅馬之行 (21:17-28:31)",
+                conclusion: "神的道興旺，沒有人能禁止。教會是聖靈工作的器皿。"
+            },
+            // --- 新約：保羅書信 ---
+            "羅馬書": {
+                theme: "神的義：因信稱義的福音。",
+                background: "寫於哥林多。**【城市/教會】**：羅馬是帝國中心。教會由猶太與外邦信徒組成，因文化與律法觀點產生隔閡與定罪。保羅未曾去過羅馬，寫此信是為了闡明完整福音，化解分歧。",
+                outline: "1. 引言與定罪 (1:1-3:20)\n2. 稱義：唯獨信心 (3:21-5:21)\n3. 成聖：與基督聯合 (6:1-8:39)\n4. 揀選：以色列的命運 (9:1-11:36)\n5. 實踐：獻上身體當作活祭 (12:1-15:13)\n6. 結語 (15:14-16:27)",
+                conclusion: "福音本是神的大能，要救一切相信的。"
+            },
+            "哥林多前書": {
+                theme: "教會問題的匡正與十字架的道理。",
+                background: "寫於以弗所。**【城市/教會】**：哥林多是繁榮港口，充斥商業與情慾文化（廟妓）。教會受世俗影響，內部**結黨紛爭、淫亂、興訟、混亂聖餐、濫用方言**。保羅寫信逐一責備並回答問題。",
+                outline: "1. 責備結黨 (1:1-4:21)\n2. 責備道德敗壞 (5:1-6:20)\n3. 婚姻問題 (7:1-40)\n4. 祭偶像之物 (8:1-11:1)\n5. 聚會秩序 (11:2-14:40)\n6. 復活的真理 (15:1-58)",
+                conclusion: "知識是叫人自高自大，惟有愛心能造就人。"
+            },
+            "哥林多後書": {
+                theme: "使徒的職分與患難中的安慰。",
+                background: "寫於馬其頓。**【教會問題】**：前書寄出後，多數人悔改，但仍有假使徒進入教會，攻擊保羅的權柄（指他其貌不揚、言語粗俗）。保羅被迫為自己的使徒職分辯護。",
+                outline: "1. 使徒的職分與受苦 (1:1-7:16)\n2. 慈惠的捐項 (8:1-9:15)\n3. 為使徒權柄辯護 (10:1-13:14)",
+                conclusion: "保羅誇自己的軟弱，好叫基督的能力覆庇他。"
+            },
+            "加拉太書": {
+                theme: "基督裡的自由，駁斥律法主義。",
+                background: "加拉太是羅馬行省。**【教會問題】**：猶太律法主義者（割禮派）滲入，教導信徒「信耶穌不夠，還必須受割禮、守律法才能得救」。保羅語氣嚴厲地駁斥這是「別的福音」。",
+                outline: "1. 辯護福音的來源 (1:1-2:21)\n2. 辯護因信稱義的教義 (3:1-4:31)\n3. 實踐基督裡的自由 (5:1-6:18)",
+                conclusion: "既靠聖靈得生，就當靠聖靈行事，不受律法的轄制。"
+            },
+            "以弗所書": {
+                theme: "教會是基督的身體，榮耀的奧祕。",
+                background: "監獄書信。**【城市/教會】**：以弗所是亞細亞首府，有巨大的亞底米神廟，行邪術盛行。保羅強調基督超越一切執政掌權者，教會是神永恆計畫的核心。",
+                outline: "1. 教會在基督裡的福氣 (1:1-3:21)：揀選、救贖、合一。\n2. 教會的生活實踐 (4:1-6:24)：合一、新生活、家庭、屬靈軍裝。",
+                conclusion: "教會是那充滿萬有者所充滿的。"
+            },
+            "腓立比書": {
+                theme: "在基督裡的喜樂。",
+                background: "監獄書信。**【城市/教會】**：腓立比是羅馬駐防城。這間教會是保羅最親密的夥伴，供給他的需用。教會內部有兩位女同工（友阿爹、循都基）不合，保羅勸勉她們要在主裡同心。",
+                outline: "1. 活著就是基督 (1:1-30)\n2. 以基督的心為心 (2:1-30)\n3. 標竿人生 (3:1-21)\n4. 靠主常常喜樂 (4:1-23)",
+                conclusion: "喜樂不取決於環境，而取決於與基督的關係。"
+            },
+            "歌羅西書": {
+                theme: "基督的超越性與豐盛。",
+                background: "監獄書信。**【教會問題】**：歌羅西教會面臨混合主義異端（諾斯底主義雛形），強調「特殊的神秘知識」、敬拜天使、禁慾主義。保羅強調「神本性一切的豐盛，都有形有體地居住在基督裡面」。",
+                outline: "1. 基督的至高地位 (1:1-29)\n2. 駁斥異端 (2:1-23)\n3. 與基督同復活的生活 (3:1-4:18)",
+                conclusion: "基督是包括一切，又住在各人之內。"
+            },
+            "帖撒羅尼迦前書": {
+                theme: "聖潔的生活與主的再來。",
+                background: "寫於哥林多。**【城市/教會】**：帖撒羅尼迦是馬其頓首府。保羅只在那裡傳道三週就被迫離開。信徒在逼迫中站立得穩，但對「已睡之人的復活」與「主再來的時候」有疑惑。",
+                outline: "1. 為信徒的信心感謝神 (1:1-3:13)\n2. 聖潔生活與主再來的盼望 (4:1-5:28)",
+                conclusion: "要常常喜樂，不住禱告，凡事謝恩。"
+            },
+            "帖撒羅尼迦後書": {
+                theme: "糾正對主再來的誤解。",
+                background: "前書寄出後不久。**【教會問題】**：有人冒保羅的名說「主的日子已經到了」，導致部分信徒遊手好閒，不肯做工，專管閒事。保羅修正錯誤的末世觀。",
+                outline: "1. 主再來時的審判 (1:1-12)\n2. 大罪人顯露的預兆 (2:1-17)\n3. 警戒不按規矩而行的人 (3:1-18)",
+                conclusion: "若有人不肯做工，就不可吃飯。"
+            },
+            "提摩太前書": {
+                theme: "在神的家中當怎樣行。",
+                background: "教牧書信。保羅把年輕的提摩太留在**以弗所**。**【教會問題】**：教會受到假教師（傳講荒渺無憑的話語）影響，組織混亂。保羅教導如何設立長老執事，以及如何防備異端。",
+                outline: "1. 抵擋異端 (1:1-20)\n2. 公共敬拜與領袖資格 (2:1-3:16)\n3. 假教師與好執事 (4:1-16)\n4. 牧養各類人 (5:1-6:21)",
+                conclusion: "教會是真理的柱石和根基。"
+            },
+            "提摩太後書": {
+                theme: "至死忠心的託付。",
+                background: "保羅最後的遺書，在羅馬死囚監牢中寫成。尼祿皇帝逼迫加劇，許多同工離棄保羅。他勉勵提摩太不要膽怯，要傳道，準備接棒。",
+                outline: "1. 無偽的信心與剛強 (1:1-18)\n2. 基督精兵的忍耐 (2:1-26)\n3. 末世的危險與聖經的權威 (3:1-17)\n4. 最後的囑咐與得勝的凱歌 (4:1-22)",
+                conclusion: "那美好的仗我已經打過了，公義的冠冕為我存留。"
+            },
+            "提多書": {
+                theme: "純正的道理與善行。",
+                background: "教牧書信。提多在**克里特島**服事。**【城市/教會】**：克里特人名聲不佳（「常說謊話，乃是惡獸，又饞又懶」）。教會混亂，缺乏合格領袖。保羅教導如何設立長老以整頓教會。",
+                outline: "1. 長老的資格與克里特的問題 (1:1-16)\n2. 純全的教導與生活 (2:1-15)\n3. 信徒的社會責任 (3:1-15)",
+                conclusion: "留心作正經事業（善行）。"
+            },
+            "腓利門書": {
+                theme: "在基督裡的饒恕與接納。",
+                background: "監獄書信。寫給歌羅西的財主腓利門。他的奴隸**阿尼西母**偷了錢逃跑，在羅馬遇見保羅並信主。保羅送阿尼西母回去，請求腓利門不再看他是奴隸，而是親愛的兄弟。",
+                outline: "1. 問安與感謝 (1-7節)\n2. 為阿尼西母求情 (8-21節)\n3. 結語 (22-25節)",
+                conclusion: "福音能轉化社會階級，帶來真實的和解。"
+            },
+            // --- 新約：普通書信 ---
+            "希伯來書": {
+                theme: "基督超越一切，更美的中保。",
+                background: "寫給受逼迫想回到猶太教的猶太基督徒。**【教會問題】**：因受苦難，信徒想放棄基督，重回聖殿獻祭體系。作者論證基督比天使、摩西、亞倫更尊貴，是更美之約的中保。",
+                outline: "1. 基督的超越性 (1:1-4:13)\n2. 基督是更美的大祭司 (4:14-10:18)\n3. 信心與忍耐的勸勉 (10:19-13:25)",
+                conclusion: "我們既有這許多的見證人，就當放下重擔，存心忍耐，奔那擺在前頭的路程。"
+            },
+            "雅各書": {
+                theme: "聽道與行道，信心的實踐。",
+                background: "寫給散居的十二支派。**【教會問題】**：教會中出現「富人欺壓窮人」、「有信心卻沒有行為」、「言語傷人」的問題。雅各強調真實的信心必然產生行為。",
+                outline: "1. 試煉與虔誠 (1:1-27)\n2. 偏待人與真信心 (2:1-26)\n3. 舌頭的過失與屬天的智慧 (3:1-18)\n4. 私慾與紛爭 (4:1-17)\n5. 忍耐與禱告 (5:1-20)",
+                conclusion: "身體沒有靈魂是死的，信心沒有行為也是死的。"
+            },
+            "彼得前書": {
+                theme: "受苦中的盼望。",
+                background: "寫給小亞細亞分散的客旅。**【背景】**：羅馬帝國對基督徒的逼迫日益增加（火煉的試驗）。彼得勉勵信徒要順服權柄，在受苦中效法基督。",
+                outline: "1. 活潑的盼望與聖潔生活 (1:1-2:10)\n2. 順服與受苦的榜樣 (2:11-4:19)\n3. 牧養與謙卑 (5:1-14)",
+                conclusion: "萬物的結局近了，所以你們要謹慎自守，儆醒禱告。"
+            },
+            "彼得後書": {
+                theme: "防備假師傅，盼望主再來。",
+                background: "彼得殉道前不久寫成。**【教會問題】**：假師傅否認主再來，教導放縱情慾。彼得強調真知識與神話語的確切。",
+                outline: "1. 生命與虔誠 (1:1-21)\n2. 斥責假師傅 (2:1-22)\n3. 主再來的日子 (3:1-18)",
+                conclusion: "主看一日如千年，千年如一日。祂不願有一人沉淪，乃願人人都悔改。"
+            },
+            "約翰一書": {
+                theme: "相交、光明與愛。",
+                background: "寫給亞細亞教會，對抗諾斯底主義（否認基督肉身）。約翰提出三個確據：真理（信耶穌是基督）、順服（遵守誡命）、愛（愛弟兄）。",
+                outline: "1. 行在光中 (1:1-2:29)\n2. 神的兒女應當彼此相愛 (3:1-4:21)\n3. 勝過世界的信心 (5:1-21)",
+                conclusion: "神就是愛。人有了神的兒子就有生命。"
+            },
+            "約翰二書": {
+                theme: "真理與愛心不可分。",
+                background: "寫給「蒙揀選的太太」（教會）。警告不可接待傳異端的人，不要在他們的惡行上有份。",
+                outline: "1. 在真理中相愛 (1-6節)\n2. 防備敵基督者 (7-11節)\n3. 結語 (12-13節)",
+                conclusion: "為了真理的緣故，要有智慧地劃清界線。"
+            },
+            "約翰三書": {
+                theme: "接待客旅與教會治理。",
+                background: "寫給該猶。**【教會問題】**：教會領袖**丟特腓**好為首，拒絕接待約翰差派的工人，並將接待的人趕出教會。約翰稱讚該猶的愛心接待。",
+                outline: "1. 稱讚該猶 (1-8節)\n2. 責備丟特腓 (9-11節)\n3. 舉薦低米丟 (12節)",
+                conclusion: "接待為真理作工的人，就是與他們一同為真理做工。"
+            },
+            "猶大書": {
+                theme: "為真道竭力爭辯。",
+                background: "寫給被召的人。**【教會問題】**：不虔誠的人偷著進來，將神的恩典當作放縱情慾的機會。猶大引用舊約例子（所多瑪、可拉）警告他們的結局。",
+                outline: "1. 警告假師傅的危險 (1-16節)\n2. 信徒的保守與長進 (17-25節)",
+                conclusion: "保守自己常在神的愛中，仰望我們主耶穌基督的憐憫。"
+            },
+            "啟示錄": {
+                theme: "耶穌基督的啟示與最終的勝利。",
+                background: "約翰被流放拔摩海島。**【背景】**：羅馬皇帝**多米田**強迫凱撒崇拜，亞細亞七教會面臨生死逼迫與內部妥協（尼哥拉黨）。本書用啟示文學揭示：羅馬（巴比倫）必傾倒，羔羊必得勝。",
+                outline: "1. 榮耀基督與七教會 (1:1-3:22)\n2. 天上敬拜與七印 (4:1-8:1)\n3. 七號與兩見證人 (8:2-11:19)\n4. 屬靈爭戰：龍、獸、婦人 (12:1-14:20)\n5. 七碗與巴比倫傾倒 (15:1-18:24)\n6. 萬王之王與千禧年 (19:1-20:15)\n7. 新天新地 (21:1-22:21)",
+                conclusion: "主耶穌啊，我願你來！"
+            }
+        };
+
+        // --- 3. Helper Functions ---
         const contentDiv = document.getElementById('content');
         const breadcrumbDiv = document.getElementById('breadcrumb');
-
-        // State structure: { view: 'testament'|'category'|'bookList', data: any, categoryKey: string, testamentKey: string }
         let history = [{ view: 'testament' }]; 
 
         const testaments = {
@@ -223,43 +330,22 @@
             NT: { name: "新約聖經 (27 卷)", short: "新約", count: 27, color: 'var(--nt-color)', categories: ['nt_gospel', 'nt_history', 'nt_pauline', 'nt_general', 'nt_prophecy'] }
         };
 
-        // --- Core Rendering Functions ---
-
         function updateBreadcrumb() {
             if (history.length === 1) {
                 breadcrumbDiv.innerHTML = '<span class="font-semibold text-gray-700">選擇新舊約</span>';
                 return;
             }
-
             let html = `<button onclick="goBack()" class="text-blue-500 hover:text-blue-700 transition-colors mr-3 font-semibold">&larr; 返回</button>`;
-            
             history.forEach((state, index) => {
-                if (index > 0) {
-                    html += `<span class="text-gray-400 mx-1">/</span>`;
-                }
+                if (index > 0) html += `<span class="text-gray-400 mx-1">/</span>`;
+                let label = '', clickAction = '';
+                if (state.view === 'testament') { label = '首頁'; clickAction = `renderTestamentView()`; }
+                else if (state.view === 'categoryList') { label = testaments[state.testamentKey].short; clickAction = `renderCategoryView('${state.testamentKey}')`; }
+                else if (state.view === 'bookList') { label = categories[state.categoryKey].short; clickAction = `renderBookListView('${state.testamentKey}', '${state.categoryKey}')`; }
                 
-                let label = '';
-                let clickAction = '';
-                
-                if (state.view === 'testament') {
-                    label = '首頁';
-                    clickAction = `renderTestamentView()`;
-                } else if (state.view === 'categoryList') {
-                    label = testaments[state.testamentKey].short;
-                    clickAction = `renderCategoryView('${state.testamentKey}')`;
-                } else if (state.view === 'bookList') {
-                    label = categories[state.categoryKey].short;
-                    clickAction = `renderBookListView('${state.testamentKey}', '${state.categoryKey}')`;
-                }
-
-                if (index < history.length - 1) {
-                    // Only make navigable if it's not the current view
-                    html += `<button onclick="${clickAction}" class="text-gray-700 hover:text-blue-500 transition-colors">${label}</button>`;
-                } else {
-                    html += `<span class="text-gray-900 font-semibold">${label}</span>`;
-                }
+                if (index < history.length - 1) html += `<button onclick="${clickAction}" class="text-gray-700 hover:text-blue-500 transition-colors">${label}</button>`;
+                else html += `<span class="text-gray-900 font-semibold">${label}</span>`;
             });
-
             breadcrumbDiv.innerHTML = html;
         }
 
@@ -278,145 +364,68 @@
 
         function render(view, data, testamentKey = '', categoryKey = '', isBack = false) {
             updateBreadcrumb();
-            
             let html = '';
-            contentDiv.innerHTML = ''; // Clear previous content
-
-            if (view === 'testament') {
-                html = renderTestamentView();
-            } else if (view === 'categoryList') {
-                html = renderCategoryView(testamentKey);
-            } else if (view === 'bookList') {
-                html = renderBookListView(testamentKey, categoryKey);
-            }
-
+            contentDiv.innerHTML = ''; 
+            if (view === 'testament') html = renderTestamentView();
+            else if (view === 'categoryList') html = renderCategoryView(testamentKey);
+            else if (view === 'bookList') html = renderBookListView(testamentKey, categoryKey);
             contentDiv.innerHTML = html;
         }
 
-        // Level 1: Testament View
         function renderTestamentView() {
             let html = '<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">';
-            
             Object.keys(testaments).forEach(key => {
                 const t = testaments[key];
                 const bgClass = key === 'OT' ? 'bg-blue-600' : 'bg-green-600';
                 const hoverClass = key === 'OT' ? 'hover:bg-blue-700' : 'hover:bg-green-700';
-
-                html += `
-                    <button onclick="navigate('categoryList', null, '${key}')"
-                        class="${bgClass} ${hoverClass} text-white p-8 rounded-lg shadow-lg text-center transition-all-fast transform hover:scale-[1.02] active:scale-[0.98]">
-                        <div class="text-4xl font-black">${t.short}</div>
-                        <div class="text-lg mt-1">${t.name}</div>
-                        <div class="text-sm opacity-75 mt-2">共 ${t.count} 卷</div>
-                    </button>
-                `;
+                html += `<button onclick="navigate('categoryList', null, '${key}')" class="${bgClass} ${hoverClass} text-white p-8 rounded-lg shadow-lg text-center transition-all-fast transform hover:scale-[1.02] active:scale-[0.98]">
+                    <div class="text-4xl font-black">${t.short}</div>
+                    <div class="text-lg mt-1">${t.name}</div>
+                    <div class="text-sm opacity-75 mt-2">共 ${t.count} 卷</div></button>`;
             });
-
             html += '</div>';
             return html;
         }
 
-        // Level 2: Category List View
         function renderCategoryView(testamentKey) {
             const t = testaments[testamentKey];
             const catKeys = t.categories;
             const booksCount = books.filter(b => catKeys.includes(b.c)).length;
-            
             let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center text-gray-700">${t.name} (${booksCount} 卷)</h2>`;
             html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">';
-
             catKeys.forEach(key => {
                 const c = categories[key];
                 const count = books.filter(b => b.c === key).length;
-                
-                html += `
-                    <button onclick="navigate('bookList', null, '${testamentKey}', '${key}')"
-                        style="background-color: ${c.color};"
-                        class="text-white p-4 rounded-lg shadow-md text-left transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-[${c.color}]">
-                        <div class="text-xl font-bold">${c.short}</div>
-                        <div class="text-sm opacity-90 mt-1">${c.name}</div>
-                        <div class="text-xs mt-2 opacity-80">${count} 卷</div>
-                    </button>
-                `;
+                html += `<button onclick="navigate('bookList', null, '${testamentKey}', '${key}')" style="background-color: ${c.color};" class="text-white p-4 rounded-lg shadow-md text-left transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-[${c.color}]">
+                    <div class="text-xl font-bold">${c.short}</div><div class="text-sm opacity-90 mt-1">${c.name}</div><div class="text-xs mt-2 opacity-80">${count} 卷</div></button>`;
             });
-
             html += '</div>';
             return html;
         }
 
-        // Level 3: Book List View
         function renderBookListView(testamentKey, categoryKey) {
             const c = categories[categoryKey];
             const t = testaments[testamentKey];
             const filteredBooks = books.filter(b => b.c === categoryKey);
-            
             let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center" style="color: ${c.color};">${t.short} / ${c.name} (${filteredBooks.length} 卷)</h2>`;
             html += '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">';
-
             filteredBooks.forEach(book => {
                 const subTag = book.sub ? `<span class="text-xs ml-1 bg-white bg-opacity-20 px-2 rounded-full font-normal">${book.sub}</span>` : '';
-                
-                html += `
-                    <button onclick="openBookDetail('${book.n}', '${book.c}')"
-                        style="background-color: ${c.color};"
-                        class="text-white p-3 rounded-lg shadow text-center transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] flex flex-col justify-center items-center">
-                        <div class="text-2xl font-black">${book.a}</div>
-                        <div class="text-sm font-semibold">${book.n} ${subTag}</div>
-                    </button>
-                `;
+                html += `<button onclick="openBookDetail('${book.n}', '${book.c}')" style="background-color: ${c.color};" class="text-white p-3 rounded-lg shadow text-center transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] flex flex-col justify-center items-center">
+                    <div class="text-2xl font-black">${book.a}</div><div class="text-sm font-semibold">${book.n} ${subTag}</div></button>`;
             });
-
             html += '</div>';
             return html;
         }
 
-        // --- Level 4: Detail Modal Functions ---
-
-        const bookDetails = {
-            "創世記": {
-                theme: "萬物的起源與神揀選以色列人的開始。",
-                background: "作者傳統上認為是摩西。寫作時間約在西元前1446-1406年曠野漂流時期。目的是教導出埃及的以色列新生代認識耶和華是創造主，以及祂與列祖的立約。",
-                outline: "1. 萬物的起源 (1-11章)\n   - 創造、墮落、洪水、巴別塔\n2. 選民的起源 (12-50章)\n   - 亞伯拉罕的呼召與生平 (12-25)\n   - 以撒的生平 (25-26)\n   - 雅各的生平 (27-36)\n   - 約瑟的生平 (37-50)",
-                conclusion: "創世記以「起初神創造」開始，以「棺材停在埃及」結束。它解釋了罪的進入與救贖計畫的展開，指向神對人類歷史的主權。"
-            },
-            "詩篇": {
-                theme: "向神傾心吐意的禱告與讚美。",
-                background: "由多位作者（大衛、亞薩、可拉後裔、所羅門、摩西等）歷時約一千年寫成。是主要在聖殿敬拜時使用的詩歌集。",
-                outline: "詩篇分為五卷，對應摩西五經：\n1. 卷一 (1-41篇)：多為大衛之詩，強調人的經歷。\n2. 卷二 (42-72篇)：強調以色列的救贖。\n3. 卷三 (73-89篇)：強調聖殿與敬拜。\n4. 卷四 (90-106篇)：強調曠野與神的引導。\n5. 卷五 (107-150篇)：強調神話語的完全與最終的讚美。",
-                conclusion: "詩篇涵蓋了人類所有的情感——從極度的絕望到極度的喜樂，最終都將焦點轉向神，以「你們要讚美耶和華」作為總結。"
-            },
-            "馬太福音": {
-                theme: "耶穌是舊約預言的彌賽亞，是大衛的子孫，猶太人的王。",
-                background: "作者為稅吏馬太（利未）。寫作對象主要是猶太基督徒。書中大量引用舊約經文（約129次），證明耶穌應驗了先知的預言。",
-                outline: "全書以耶穌的「五大講論」為架構：\n1. 王的降生與預備 (1-4章)\n2. 登山寶訓：天國的倫理 (5-7章)\n3. 權能與差遣 (8-10章)\n4. 天國的比喻 (11-13章)\n5. 教會與寬恕 (14-18章)\n6. 末世的災難 (19-25章)\n7. 受難與復活 (26-28章)",
-                conclusion: "馬太福音結束於「大使命」，耶穌宣告天上地下所有的權柄都已賜給祂，吩咐門徒使萬民作祂的門徒。"
-            },
-            "羅馬書": {
-                theme: "神的義——因信稱義的真理。",
-                background: "作者保羅。約於西元57年在哥林多寫成。目的是在去羅馬之前，先將他所傳完整的福音神學體系闡明給羅馬教會。",
-                outline: "1. 引言與定罪：世人都犯了罪 (1-3章)\n2. 稱義：藉著信而非行為 (3-5章)\n3. 成聖：與基督聯合 (6-8章)\n4. 揀選：以色列與外邦人的關係 (9-11章)\n5. 實踐：獻上身體當作活祭 (12-15章)\n6. 問安與結語 (16章)",
-                conclusion: "羅馬書是基督教神學的巨著，清楚闡明人不能靠律法稱義，唯獨藉著信靠耶穌基督，罪得赦免，並在聖靈中過得勝的生活。"
-            },
-            "啟示錄": {
-                theme: "耶穌基督的啟示與最終的勝利。",
-                background: "作者使徒約翰。約西元95年被流放於拔摩海島時所見的異象。當時教會正面臨羅馬帝國嚴酷的逼迫，書信目的是安慰並堅固受苦的信徒。",
-                outline: "1. 榮耀基督的異象 (1章)\n2. 給七教會的信 (2-3章)\n3. 天上的敬拜與七印 (4-7章)\n4. 七號的審判 (8-11章)\n5. 屬靈的爭戰 (12-14章)\n6. 七碗的審判與巴比倫傾倒 (15-18章)\n7. 基督再來與千禧年 (19-20章)\n8. 新天新地 (21-22章)",
-                conclusion: "這是聖經的結局。神徹底擊敗撒但，除去罪惡與死亡。聖城新耶路撒冷降臨，神與人同住。主要信息是：主必快來，信徒當至死忠心。"
-            }
-            // Add other books here using the same format
-        };
-
         function getBookDetail(name) {
-            if (bookDetails[name]) {
-                return bookDetails[name];
-            } else {
-                return {
-                    theme: `探討 ${name} 在神救贖計畫中的獨特地位。`,
-                    background: "此書卷的詳細資料正在補充中。主要背景涉及當時以色列或教會面臨的特定歷史情境。",
-                    outline: "1. 書卷引言\n2. 主要敘事或論述發展\n3. 核心神學信息\n4. 結語與勸勉",
-                    conclusion: `${name} 啟示了神的屬性，並對當時及現代信徒發出重要的屬靈挑戰。（註：此為示範資料，完整內容建置中，您可以回到 GitHub 編輯此處內容。）`
-                };
-            }
+            if (bookDetails[name]) return bookDetails[name];
+            return {
+                theme: `探討 ${name} 在神救贖計畫中的地位。`,
+                background: "（資料建置中）主要涉及當時的歷史情境與作者的寫作目的。",
+                outline: "1. 引言 (1章)\n2. 主要內容 (2-N章)\n3. 結語 (最後一章)",
+                conclusion: "本書卷啟示了神對祂子民的心意。（您可以編輯程式碼來補充此處內容）"
+            };
         }
 
         function openBookDetail(bookName, categoryKey) {
@@ -424,37 +433,18 @@
             const bookInfo = books.find(b => b.n === bookName);
             const catInfo = categories[categoryKey];
             const modal = document.getElementById('detail-modal');
-
-            // Populate Header
             document.getElementById('m-title').textContent = bookName;
             const subText = bookInfo.sub ? ` (${bookInfo.sub})` : "";
             document.getElementById('m-category').textContent = catInfo.name + subText;
             document.getElementById('modal-header').style.backgroundColor = catInfo.color;
-
-            // Populate Body
             const body = document.getElementById('m-body');
             body.innerHTML = `
-                <div class="detail-section">
-                    <div class="detail-title">1. 主旨</div>
-                    <div class="detail-content">${details.theme}</div>
-                </div>
-                <div class="detail-section">
-                    <div class="detail-title">2. 寫成背景</div>
-                    <div class="detail-content">${details.background}</div>
-                </div>
-                <div class="detail-section">
-                    <div class="detail-title">3. 各段大綱與摘要</div>
-                    <div class="detail-content">${details.outline.replace(/\n/g, '<br>')}</div>
-                </div>
-                <div class="detail-section">
-                    <div class="detail-title">4. 結論</div>
-                    <div class="detail-content">${details.conclusion}</div>
-                </div>
-            `;
-
-            // Open Modal
+                <div class="detail-section"><div class="detail-title">1. 主旨</div><div class="detail-content">${details.theme}</div></div>
+                <div class="detail-section"><div class="detail-title">2. 寫成背景</div><div class="detail-content">${details.background}</div></div>
+                <div class="detail-section"><div class="detail-title">3. 各段大綱與摘要</div><div class="detail-content">${details.outline.replace(/\n/g, '<br>')}</div></div>
+                <div class="detail-section"><div class="detail-title">4. 結論</div><div class="detail-content">${details.conclusion}</div></div>`;
             modal.classList.add('open');
-            document.body.style.overflow = 'hidden'; // Prevent scrolling body when modal is open
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
@@ -462,15 +452,10 @@
             document.body.style.overflow = '';
         }
         
-        // Initial Render
         document.addEventListener('DOMContentLoaded', () => {
             render('testament');
-            
-            // Close modal on outside click
             document.getElementById('detail-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'detail-modal') {
-                    closeModal();
-                }
+                if (e.target.id === 'detail-modal') closeModal();
             });
         });
     </script>
