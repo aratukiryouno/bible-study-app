@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聖經書卷分類交互圖表 - 詳細版</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #2c3e50;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --modal-overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h2 {
+            margin: 10px 0 10px 0;
+            font-weight: 800;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Filter Buttons Area */
+        .controls-wrapper {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 1100px;
+            box-sizing: border-box;
+        }
+
+        .controls-title {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .legend-btn {
+            border: 2px solid transparent;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.2s ease;
+            opacity: 0.75;
+            outline: none;
+            user-select: none;
+        }
+
+        .legend-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .legend-btn.active {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border-color: rgba(0,0,0,0.1);
+        }
+
+        .legend-btn.dimmed {
+            opacity: 0.3;
+        }
+
+        /* SVG Container */
+        #svg-container {
+            width: 100%;
+            max-width: 1250px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 10px;
+            box-sizing: border-box;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        /* SVG Elements Styles */
+        .book-group {
+            cursor: pointer;
+        }
+
+        .book-rect {
+            transition: fill-opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s;
+            stroke: transparent;
+        }
+
+        .book-group:hover .book-rect {
+            stroke: #333;
+            stroke-width: 2px;
+            filter: brightness(1.1);
+        }
+
+        .book-abbr {
+            pointer-events: none;
+            font-size: 18px;
+            fill: white;
+            font-weight: 900;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            transition: opacity 0.4s;
+        }
+
+        .book-full {
+            pointer-events: none;
+            font-size: 11px;
+            fill: white;
+            font-weight: normal;
+            opacity: 0.9;
+            transition: opacity 0.4s;
+        }
+
+        .sub-tag-rect {
+            fill: rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+        
+        .sub-tag-text {
+            font-size: 9px;
+            fill: white;
+            pointer-events: none;
+            font-weight: bold;
+        }
+
+        .section-label {
+            font-size: 14px;
+            font-weight: bold;
+            fill: #555;
+            text-anchor: end;
+            dominant-baseline: middle;
+        }
+
+        .section-line {
+            stroke: #eee;
+            stroke-width: 1;
+            stroke-dasharray: 4;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-overlay);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 700px;
+            max-height: 85vh;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* Background color set via JS based on book category */
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .modal-category {
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 25px;
+            overflow-y: auto;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .detail-content {
+            font-size: 1rem;
+            white-space: pre-wrap; /* Preserves newlines */
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .legend-btn { padding: 4px 10px; font-size: 12px; }
+            .section-label { font-size: 12px; }
+            .modal-content { height: 90vh; }
+            .modal-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>聖經新舊約書卷全覽</h2>
+    <div class="instruction">點擊上方按鈕篩選類別，或<strong>點擊下方書卷</strong>查看詳細介紹（主旨、背景、大綱、結論）。</div>
+    
+    <div class="controls-wrapper">
+        <div class="controls-title">點擊類別以篩選：</div>
+        <div class="controls" id="legend-container">
+            <!-- JS generates buttons here -->
+        </div>
+    </div>
+
+    <div id="svg-container">
+        <!-- JS generates SVG here -->
+    </div>
+
+    <div class="footer">包含舊約 39 卷與新約 27 卷</div>
+
+    <!-- Modal Structure -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modal-header">
+                <div style="display:flex; align-items:center;">
+                    <h3 class="modal-title" id="m-title">書卷名稱</h3>
+                    <span class="modal-category" id="m-category">分類</span>
+                </div>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="m-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Configuration ---
+        const categories = {
+            ot_law: { name: "摩西五經", short: "摩西五經", color: "#2980b9" },      
+            ot_history: { name: "歷史書 (舊約)", short: "舊約歷史", color: "#27ae60" },    
+            ot_poetry: { name: "詩歌智慧書", short: "詩歌智慧", color: "#8e44ad" },        
+            ot_major: { name: "大先知書", short: "大先知", color: "#d35400" },          
+            ot_minor: { name: "小先知書", short: "小先知", color: "#f39c12" },          
+            nt_gospel: { name: "福音書", short: "福音書", color: "#f1c40f" }, 
+            nt_history: { name: "歷史書 (新約)", short: "新約歷史", color: "#16a085" },    
+            nt_pauline: { name: "保羅書信", short: "保羅書信", color: "#c0392b" },        
+            nt_general: { name: "普通書信", short: "普通書信", color: "#7f8c8d" },        
+            nt_prophecy: { name: "預言書 (啟示錄)", short: "預言書", color: "#2c3e50" }          
+        };
+
+        // Complete list of 66 books
+        const books = [
+            // OT Law
+            { n: "創世記", a: "創", c: "ot_law" }, { n: "出埃及記", a: "出", c: "ot_law" },
+            { n: "利未記", a: "利", c: "ot_law" }, { n: "民數記", a: "民", c: "ot_law" },
+            { n: "申命記", a: "申", c: "ot_law" },
+            // OT History
+            { n: "約書亞記", a: "書", c: "ot_history" }, { n: "士師記", a: "士", c: "ot_history" },
+            { n: "路得記", a: "得", c: "ot_history" }, { n: "撒母耳記上", a: "撒上", c: "ot_history" },
+            { n: "撒母耳記下", a: "撒下", c: "ot_history" }, { n: "列王紀上", a: "王上", c: "ot_history" },
+            { n: "列王紀下", a: "王下", c: "ot_history" }, { n: "歷代志上", a: "代上", c: "ot_history" },
+            { n: "歷代志下", a: "代下", c: "ot_history" }, { n: "以斯拉記", a: "拉", c: "ot_history", sub: "被擄後" },
+            { n: "尼希米記", a: "尼", c: "ot_history", sub: "被擄後" }, { n: "以斯帖記", a: "斯", c: "ot_history", sub: "被擄後" },
+            // OT Poetry
+            { n: "約伯記", a: "伯", c: "ot_poetry" }, { n: "詩篇", a: "詩", c: "ot_poetry" },
+            { n: "箴言", a: "箴", c: "ot_poetry" }, { n: "傳道書", a: "傳", c: "ot_poetry" },
+            { n: "雅歌", a: "歌", c: "ot_poetry" },
+            // Major Prophets
+            { n: "以賽亞書", a: "賽", c: "ot_major" }, { n: "耶利米書", a: "耶", c: "ot_major" },
+            { n: "耶利米哀歌", a: "哀", c: "ot_major" }, { n: "以西結書", a: "結", c: "ot_major", sub: "被擄期" },
+            { n: "但以理書", a: "但", c: "ot_major", sub: "被擄期" },
+            // Minor Prophets
+            { n: "何西阿書", a: "何", c: "ot_minor" }, { n: "約珥書", a: "珥", c: "ot_minor" },
+            { n: "阿摩司書", a: "摩", c: "ot_minor" }, { n: "俄巴底亞書", a: "俄", c: "ot_minor" },
+            { n: "約拿書", a: "拿", c: "ot_minor" }, { n: "彌迦書", a: "彌", c: "ot_minor" },
+            { n: "那鴻書", a: "鴻", c: "ot_minor" }, { n: "哈巴谷書", a: "哈", c: "ot_minor" },
+            { n: "西番雅書", a: "番", c: "ot_minor" }, { n: "哈該書", a: "該", c: "ot_minor", sub: "被擄後" },
+            { n: "撒迦利亞書", a: "亞", c: "ot_minor", sub: "被擄後" }, { n: "瑪拉基書", a: "瑪", c: "ot_minor", sub: "被擄後" },
+            // NT Gospels
+            { n: "馬太福音", a: "太", c: "nt_gospel" }, { n: "馬可福音", a: "可", c: "nt_gospel" },
+            { n: "路加福音", a: "路", c: "nt_gospel" }, { n: "約翰福音", a: "約", c: "nt_gospel" },
+            // NT History
+            { n: "使徒行傳", a: "徒", c: "nt_history" },
+            // Pauline Epistles
+            { n: "羅馬書", a: "羅", c: "nt_pauline" }, 
+            { n: "哥林多前書", a: "林前", c: "nt_pauline" },
+            { n: "哥林多後書", a: "林後", c: "nt_pauline" }, 
+            { n: "加拉太書", a: "加", c: "nt_pauline" },
+            { n: "以弗所書", a: "弗", c: "nt_pauline", sub: "監獄" }, 
+            { n: "腓立比書", a: "腓", c: "nt_pauline", sub: "監獄" },
+            { n: "歌羅西書", a: "西", c: "nt_pauline", sub: "監獄" }, 
+            { n: "帖撒羅尼迦前書", a: "帖前", c: "nt_pauline" },
+            { n: "帖撒羅尼迦後書", a: "帖後", c: "nt_pauline" }, 
+            { n: "提摩太前書", a: "提前", c: "nt_pauline", sub: "教牧" },
+            { n: "提摩太後書", a: "提後", c: "nt_pauline", sub: "教牧" }, 
+            { n: "提多書", a: "多", c: "nt_pauline", sub: "教牧" },
+            { n: "腓利門書", a: "門", c: "nt_pauline", sub: "監獄" },
+            // General Epistles
+            { n: "希伯來書", a: "來", c: "nt_general" }, 
+            { n: "雅各書", a: "雅", c: "nt_general" },
+            { n: "彼得前書", a: "彼前", c: "nt_general" }, 
+            { n: "彼得後書", a: "彼後", c: "nt_general" },
+            { n: "約翰一書", a: "約一", c: "nt_general" }, 
+            { n: "約翰二書", a: "約二", c: "nt_general" },
+            { n: "約翰三書", a: "約三", c: "nt_general" }, 
+            { n: "猶大書", a: "猶", c: "nt_general" },
+            // NT Prophecy
+            { n: "啟示錄", a: "啟", c: "nt_prophecy" }
+        ];
+
+        // --- Book Details Database ---
+        // Note: For demonstration, key books are fully populated. 
+        // Others use a generic template to keep file size manageable.
+        const bookDetails = {
+            "創世記": {
+                theme: "萬物的起源與神揀選以色列人的開始。",
+                background: "作者傳統上認為是摩西。寫作時間約在西元前1446-1406年曠野漂流時期。目的是教導出埃及的以色列新生代認識耶和華是創造主，以及祂與列祖的立約。",
+                outline: "1. 萬物的起源 (1-11章)\n   - 創造、墮落、洪水、巴別塔\n2. 選民的起源 (12-50章)\n   - 亞伯拉罕的呼召與生平 (12-25)\n   - 以撒的生平 (25-26)\n   - 雅各的生平 (27-36)\n   - 約瑟的生平 (37-50)",
+                conclusion: "創世記以「起初神創造」開始，以「棺材停在埃及」結束。它解釋了罪的進入與救贖計畫的展開，指向神對人類歷史的主權。"
+            },
+            "詩篇": {
+                theme: "向神傾心吐意的禱告與讚美。",
+                background: "由多位作者（大衛、亞薩、可拉後裔、所羅門、摩西等）歷時約一千年寫成。是主要在聖殿敬拜時使用的詩歌集。",
+                outline: "詩篇分為五卷，對應摩西五經：\n1. 卷一 (1-41篇)：多為大衛之詩，強調人的經歷。\n2. 卷二 (42-72篇)：強調以色列的救贖。\n3. 卷三 (73-89篇)：強調聖殿與敬拜。\n4. 卷四 (90-106篇)：強調曠野與神的引導。\n5. 卷五 (107-150篇)：強調神話語的完全與最終的讚美。",
+                conclusion: "詩篇涵蓋了人類所有的情感——從極度的絕望到極度的喜樂，最終都將焦點轉向神，以「你們要讚美耶和華」作為總結。"
+            },
+            "馬太福音": {
+                theme: "耶穌是舊約預言的彌賽亞，是大衛的子孫，猶太人的王。",
+                background: "作者為稅吏馬太（利未）。寫作對象主要是猶太基督徒。書中大量引用舊約經文（約129次），證明耶穌應驗了先知的預言。",
+                outline: "全書以耶穌的「五大講論」為架構：\n1. 王的降生與預備 (1-4章)\n2. 登山寶訓：天國的倫理 (5-7章)\n3. 權能與差遣 (8-10章)\n4. 天國的比喻 (11-13章)\n5. 教會與寬恕 (14-18章)\n6. 末世的災難 (19-25章)\n7. 受難與復活 (26-28章)",
+                conclusion: "馬太福音結束於「大使命」，耶穌宣告天上地下所有的權柄都已賜給祂，吩咐門徒使萬民作祂的門徒。"
+            },
+            "羅馬書": {
+                theme: "神的義——因信稱義的真理。",
+                background: "作者保羅。約於西元57年在哥林多寫成。目的是在去羅馬之前，先將他所傳完整的福音神學體系闡明給羅馬教會。",
+                outline: "1. 引言與定罪：世人都犯了罪 (1-3章)\n2. 稱義：藉著信而非行為 (3-5章)\n3. 成聖：與基督聯合 (6-8章)\n4. 揀選：以色列與外邦人的關係 (9-11章)\n5. 實踐：獻上身體當作活祭 (12-15章)\n6. 問安與結語 (16章)",
+                conclusion: "羅馬書是基督教神學的巨著，清楚闡明人不能靠律法稱義，唯獨藉著信靠耶穌基督，罪得赦免，並在聖靈中過得勝的生活。"
+            },
+            "啟示錄": {
+                theme: "耶穌基督的啟示與最終的勝利。",
+                background: "作者使徒約翰。約西元95年被流放於拔摩海島時所見的異象。當時教會正面臨羅馬帝國嚴酷的逼迫，書信目的是安慰並堅固受苦的信徒。",
+                outline: "1. 榮耀基督的異象 (1章)\n2. 給七教會的信 (2-3章)\n3. 天上的敬拜與七印 (4-7章)\n4. 七號的審判 (8-11章)\n5. 屬靈的爭戰 (12-14章)\n6. 七碗的審判與巴比倫傾倒 (15-18章)\n7. 基督再來與千禧年 (19-20章)\n8. 新天新地 (21-22章)",
+                conclusion: "這是聖經的結局。神徹底擊敗撒但，除去罪惡與死亡。聖城新耶路撒冷降臨，神與人同住。主要信息是：主必快來，信徒當至死忠心。"
+            }
+        };
+
+        // Helper function to get details (uses generic data if specific data not found)
+        function getBookDetail(name, category) {
+            if (bookDetails[name]) {
+                return bookDetails[name];
+            } else {
+                // Generic Template for demo purposes
+                return {
+                    theme: `探討${name}在神救贖計畫中的獨特地位。`,
+                    background: "作者與寫作年代詳見聖經導論。主要背景涉及當時以色列或教會面臨的特定歷史情境。",
+                    outline: "1. 書卷引言\n2. 主要敘事或論述發展\n3. 核心神學信息\n4. 結語與勸勉",
+                    conclusion: `${name}啟示了神的屬性，並對當時及現代信徒發出重要的屬靈挑戰。（註：此為示範資料，完整內容建置中）`
+                };
+            }
+        }
+
+        // --- App Logic ---
+        const svgNS = "http://www.w3.org/2000/svg";
+        const container = document.getElementById('svg-container');
+        const legendContainer = document.getElementById('legend-container');
+        const modal = document.getElementById('detail-modal');
+
+        // Layout Config
+        const boxWidth = 90;
+        const boxHeight = 55;
+        const gap = 8;
+        const labelWidth = 110; 
+        const rowHeight = boxHeight + gap;
+        
+        const rows = [
+            { id: "row1", label: "摩西五經", cats: ["ot_law"] },
+            { id: "row2", label: "舊約歷史", cats: ["ot_history"] },
+            { id: "row3", label: "詩歌/大先知", cats: ["ot_poetry", "ot_major"] },
+            { id: "row4", label: "小先知書", cats: ["ot_minor"] },
+            { id: "spacer", type: "spacer" }, 
+            { id: "row5", label: "福音/歷史", cats: ["nt_gospel", "nt_history"] },
+            { id: "row6", label: "保羅書信", cats: ["nt_pauline"] },
+            { id: "row7", label: "普通/預言", cats: ["nt_general", "nt_prophecy"] },
+        ];
+
+        const totalSvgWidth = 1400;
+        let totalY = 20;
+        rows.forEach(r => {
+            if(r.type === 'spacer') totalY += 30;
+            else totalY += rowHeight + 10;
+        });
+
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", `0 0 ${totalSvgWidth} ${totalY + 20}`);
+        svg.style.width = "100%";
+        svg.style.height = "auto";
+        container.appendChild(svg);
+
+        // --- 1. Render Controls ---
+        let activeFilter = null;
+
+        function toggleFilter(key) {
+            const btns = document.querySelectorAll('.legend-btn');
+            
+            if (activeFilter === key) {
+                activeFilter = null;
+                btns.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.remove('dimmed');
+                });
+                updateSvgVisibility();
+            } else {
+                activeFilter = key;
+                btns.forEach(b => {
+                    if (b.dataset.key === key) {
+                        b.classList.add('active');
+                        b.classList.remove('dimmed');
+                    } else {
+                        b.classList.remove('active');
+                        b.classList.add('dimmed');
+                    }
+                });
+                updateSvgVisibility();
+            }
+        }
+
+        function updateSvgVisibility() {
+            const groups = document.querySelectorAll('.book-group');
+            groups.forEach(g => {
+                const rect = g.querySelector('.book-rect');
+                const abbr = g.querySelector('.book-abbr');
+                const full = g.querySelector('.book-full');
+                const subTag = g.querySelector('.sub-tag-rect');
+                const subText = g.querySelector('.sub-tag-text');
+                const cat = g.dataset.cat;
+
+                if (activeFilter === null || activeFilter === cat) {
+                    rect.style.fillOpacity = '1';
+                    rect.style.filter = 'none';
+                    abbr.style.opacity = '1';
+                    full.style.opacity = '1';
+                    if(subTag) subTag.style.opacity = '1';
+                    if(subText) subText.style.opacity = '1';
+                } else {
+                    rect.style.fillOpacity = '0.1'; 
+                    rect.style.filter = 'grayscale(100%)';
+                    abbr.style.opacity = '0.2';
+                    full.style.opacity = '0.2';
+                    if(subTag) subTag.style.opacity = '0.1';
+                    if(subText) subText.style.opacity = '0.1';
+                }
+            });
+        }
+
+        Object.keys(categories).forEach(key => {
+            const cat = categories[key];
+            const btn = document.createElement('button');
+            btn.className = 'legend-btn';
+            btn.textContent = cat.short;
+            btn.style.backgroundColor = cat.color;
+            btn.dataset.key = key;
+            btn.onclick = () => toggleFilter(key);
+            legendContainer.appendChild(btn);
+        });
+
+        // --- 2. Open Modal Logic ---
+        function openBookDetail(book) {
+            const details = getBookDetail(book.n, book.c);
+            const catInfo = categories[book.c];
+
+            // Populate Header
+            document.getElementById('m-title').textContent = book.n;
+            const catSpan = document.getElementById('m-category');
+            catSpan.textContent = catInfo.name + (book.sub ? ` (${book.sub})` : "");
+            document.getElementById('modal-header').style.backgroundColor = catInfo.color;
+
+            // Populate Body
+            const body = document.getElementById('m-body');
+            body.innerHTML = `
+                <div class="detail-section">
+                    <div class="detail-title">1. 主旨</div>
+                    <div class="detail-content">${details.theme}</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">2. 寫成背景</div>
+                    <div class="detail-content">${details.background}</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">3. 各段大綱與摘要</div>
+                    <div class="detail-content">${details.outline}</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-title">4. 結論</div>
+                    <div class="detail-content">${details.conclusion}</div>
+                </div>
+            `;
+
+            // Open Modal
+            modal.classList.add('open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // --- 3. Render SVG Content ---
+        let currentY = 20;
+
+        rows.forEach(row => {
+            if (row.type === 'spacer') {
+                const line = document.createElementNS(svgNS, "line");
+                line.setAttribute("x1", 20);
+                line.setAttribute("y1", currentY + 15);
+                line.setAttribute("x2", totalSvgWidth - 20);
+                line.setAttribute("y2", currentY + 15);
+                line.setAttribute("class", "section-line");
+                svg.appendChild(line);
+                currentY += 30;
+                return;
+            }
+
+            const label = document.createElementNS(svgNS, "text");
+            label.setAttribute("x", labelWidth - 15);
+            label.setAttribute("y", currentY + boxHeight/2 + 2);
+            label.setAttribute("class", "section-label");
+            label.textContent = row.label;
+            svg.appendChild(label);
+
+            let currentX = labelWidth;
+            const booksInRow = books.filter(b => row.cats.includes(b.c));
+            
+            booksInRow.forEach((book, idx) => {
+                if (idx > 0 && booksInRow[idx-1].c !== book.c) {
+                    currentX += 25; 
+                }
+
+                const g = document.createElementNS(svgNS, "g");
+                g.setAttribute("class", "book-group");
+                g.dataset.cat = book.c;
+
+                // Rect
+                const rect = document.createElementNS(svgNS, "rect");
+                rect.setAttribute("x", currentX);
+                rect.setAttribute("y", currentY);
+                rect.setAttribute("width", boxWidth);
+                rect.setAttribute("height", boxHeight);
+                rect.setAttribute("rx", 6);
+                rect.setAttribute("fill", categories[book.c].color);
+                rect.setAttribute("class", "book-rect");
+                g.appendChild(rect);
+
+                // Sub-category Badge
+                if (book.sub) {
+                    const badgeW = 36;
+                    const badgeH = 14;
+                    const badgeRect = document.createElementNS(svgNS, "rect");
+                    badgeRect.setAttribute("x", currentX + boxWidth - badgeW);
+                    badgeRect.setAttribute("y", currentY);
+                    badgeRect.setAttribute("width", badgeW);
+                    badgeRect.setAttribute("height", badgeH);
+                    badgeRect.setAttribute("rx", 4);
+                    badgeRect.setAttribute("class", "sub-tag-rect");
+                    g.appendChild(badgeRect);
+
+                    const badgeText = document.createElementNS(svgNS, "text");
+                    badgeText.setAttribute("x", currentX + boxWidth - badgeW/2);
+                    badgeText.setAttribute("y", currentY + 10);
+                    badgeText.setAttribute("text-anchor", "middle");
+                    badgeText.setAttribute("class", "sub-tag-text");
+                    badgeText.textContent = book.sub;
+                    g.appendChild(badgeText);
+                }
+
+                // Abbreviation
+                const textAbbr = document.createElementNS(svgNS, "text");
+                textAbbr.setAttribute("x", currentX + boxWidth/2);
+                textAbbr.setAttribute("y", currentY + 28); 
+                textAbbr.setAttribute("text-anchor", "middle");
+                textAbbr.setAttribute("class", "book-abbr");
+                textAbbr.textContent = book.a;
+                g.appendChild(textAbbr);
+
+                // Full Name
+                const textFull = document.createElementNS(svgNS, "text");
+                textFull.setAttribute("x", currentX + boxWidth/2);
+                textFull.setAttribute("y", currentY + 46); 
+                textFull.setAttribute("text-anchor", "middle");
+                textFull.setAttribute("class", "book-full");
+                textFull.textContent = book.n;
+                g.appendChild(textFull);
+
+                svg.appendChild(g);
+
+                // Click Event for Modal
+                g.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openBookDetail(book);
+                });
+
+                currentX += boxWidth + gap;
+            });
+
+            currentY += rowHeight + 10;
+        });
+
+    </script>
+</body>
+</html>
