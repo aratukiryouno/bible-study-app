@@ -6,172 +6,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>聖經書卷分類交互圖表 - 詳細版</title>
+    <title>聖經書卷分層式學習 App</title>
+    <!-- Load Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
             --bg-color: #f8f9fa;
             --text-color: #2c3e50;
             --card-bg: #ffffff;
             --shadow: 0 4px 6px rgba(0,0,0,0.1);
-            --modal-overlay: rgba(0, 0, 0, 0.7);
+            --modal-overlay: rgba(0, 0, 0, 0.75);
+            --ot-color: #3498db;
+            --nt-color: #2ecc71;
         }
 
         body {
-            font-family: "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             min-height: 100vh;
         }
 
-        h2 {
-            margin: 10px 0 10px 0;
-            font-weight: 800;
-            color: #2c3e50;
-            text-align: center;
+        /* Utility classes for smooth transitions */
+        .transition-all-fast {
+            transition: all 0.2s ease-in-out;
         }
 
-        .instruction {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        /* Filter Buttons Area */
-        .controls-wrapper {
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 1100px;
-            box-sizing: border-box;
-        }
-
-        .controls-title {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 10px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .legend-btn {
-            border: 2px solid transparent;
-            padding: 6px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            color: white;
-            transition: all 0.2s ease;
-            opacity: 0.75;
-            outline: none;
-            user-select: none;
-        }
-
-        .legend-btn:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-        }
-
-        .legend-btn.active {
-            opacity: 1;
-            transform: scale(1.05);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-            border-color: rgba(0,0,0,0.1);
-        }
-
-        .legend-btn.dimmed {
-            opacity: 0.3;
-        }
-
-        /* SVG Container */
-        #svg-container {
-            width: 100%;
-            max-width: 1250px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            padding: 10px;
-            box-sizing: border-box;
-            overflow-x: auto;
-            text-align: center;
-        }
-
-        /* SVG Elements Styles */
-        .book-group {
-            cursor: pointer;
-        }
-
-        .book-rect {
-            transition: fill-opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s;
-            stroke: transparent;
-        }
-
-        .book-group:hover .book-rect {
-            stroke: #333;
-            stroke-width: 2px;
-            filter: brightness(1.1);
-        }
-
-        .book-abbr {
-            pointer-events: none;
-            font-size: 18px;
-            fill: white;
-            font-weight: 900;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            transition: opacity 0.4s;
-        }
-
-        .book-full {
-            pointer-events: none;
-            font-size: 11px;
-            fill: white;
-            font-weight: normal;
-            opacity: 0.9;
-            transition: opacity 0.4s;
-        }
-
-        .sub-tag-rect {
-            fill: rgba(0,0,0,0.2);
-            pointer-events: none;
-        }
-        
-        .sub-tag-text {
-            font-size: 9px;
-            fill: white;
-            pointer-events: none;
-            font-weight: bold;
-        }
-
-        .section-label {
-            font-size: 14px;
-            font-weight: bold;
-            fill: #555;
-            text-anchor: end;
-            dominant-baseline: middle;
-        }
-
-        .section-line {
-            stroke: #eee;
-            stroke-width: 1;
-            stroke-dasharray: 4;
-        }
-
-        /* Modal Styles */
+        /* Modal Specific Styles */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -187,7 +48,6 @@
             visibility: hidden;
             transition: opacity 0.3s, visibility 0.3s;
             padding: 20px;
-            box-sizing: border-box;
         }
 
         .modal-overlay.open {
@@ -198,125 +58,76 @@
         .modal-content {
             background: white;
             width: 100%;
-            max-width: 700px;
-            max-height: 85vh;
+            max-width: 768px;
+            max-height: 90vh;
             border-radius: 12px;
             position: relative;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
             overflow: hidden;
-            transform: translateY(20px);
+            transform: scale(0.95);
             transition: transform 0.3s;
         }
 
         .modal-overlay.open .modal-content {
-            transform: translateY(0);
+            transform: scale(1);
         }
 
         .modal-header {
-            padding: 20px 25px;
+            padding: 16px 20px;
             color: white;
+            flex-shrink: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            /* Background color set via JS based on book category */
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin: 0;
-        }
-
-        .modal-category {
-            font-size: 0.9rem;
-            background: rgba(255,255,255,0.2);
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-left: 10px;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 24px;
-            cursor: pointer;
-            padding: 0;
-            line-height: 1;
-            opacity: 0.8;
-            transition: opacity 0.2s;
-        }
-
-        .close-btn:hover {
-            opacity: 1;
         }
 
         .modal-body {
-            padding: 25px;
+            padding: 20px;
             overflow-y: auto;
             line-height: 1.6;
             color: #444;
-        }
-
-        .detail-section {
-            margin-bottom: 25px;
+            flex-grow: 1;
         }
 
         .detail-title {
             font-size: 1.1rem;
             font-weight: bold;
-            color: #2c3e50;
+            color: var(--text-color);
             border-bottom: 2px solid #eee;
             padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-
-        .detail-content {
-            font-size: 1rem;
-            white-space: pre-wrap; /* Preserves newlines */
-        }
-
-        .footer {
             margin-top: 20px;
-            font-size: 12px;
-            color: #888;
-        }
-
-        @media (max-width: 600px) {
-            .legend-btn { padding: 4px 10px; font-size: 12px; }
-            .section-label { font-size: 12px; }
-            .modal-content { height: 90vh; }
-            .modal-title { font-size: 1.2rem; }
+            margin-bottom: 10px;
         }
     </style>
 </head>
-<body>
+<body class="p-4 sm:p-8">
 
-    <h2>聖經新舊約書卷全覽</h2>
-    <div class="instruction">點擊上方按鈕篩選類別，或<strong>點擊下方書卷</strong>查看詳細介紹（主旨、背景、大綱、結論）。</div>
-    
-    <div class="controls-wrapper">
-        <div class="controls-title">點擊類別以篩選：</div>
-        <div class="controls" id="legend-container">
-            <!-- JS generates buttons here -->
+    <div id="app-container" class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl p-4 sm:p-6 transition-all-fast">
+
+        <header class="mb-6 border-b pb-3">
+            <div id="breadcrumb" class="text-sm text-gray-500 mb-2 min-h-[1.25rem]">
+                <!-- Breadcrumbs injected here -->
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 text-center">聖經書卷學習導覽</h1>
+        </header>
+        
+        <div id="content" class="min-h-[400px]">
+            <!-- Dynamic content injected here -->
         </div>
-    </div>
 
-    <div id="svg-container">
-        <!-- JS generates SVG here -->
     </div>
-
-    <div class="footer">包含舊約 39 卷與新約 27 卷</div>
+    
+    <!-- Tooltip (Not strictly needed for hierarchical) and Footer can be added later -->
 
     <!-- Modal Structure -->
     <div class="modal-overlay" id="detail-modal">
         <div class="modal-content">
             <div class="modal-header" id="modal-header">
-                <div style="display:flex; align-items:center;">
-                    <h3 class="modal-title" id="m-title">書卷名稱</h3>
-                    <span class="modal-category" id="m-category">分類</span>
+                <div class="flex items-center">
+                    <h3 class="text-xl font-bold" id="m-title">書卷名稱</h3>
+                    <span class="text-sm ml-3 px-3 py-1 rounded-full bg-white bg-opacity-30" id="m-category">分類</span>
                 </div>
                 <button class="close-btn" onclick="closeModal()">&times;</button>
             </div>
@@ -327,21 +138,20 @@
     </div>
 
     <script>
-        // --- Data Configuration ---
+        // --- Data Configuration (Simplified for new view) ---
         const categories = {
-            ot_law: { name: "摩西五經", short: "摩西五經", color: "#2980b9" },      
-            ot_history: { name: "歷史書 (舊約)", short: "舊約歷史", color: "#27ae60" },    
-            ot_poetry: { name: "詩歌智慧書", short: "詩歌智慧", color: "#8e44ad" },        
-            ot_major: { name: "大先知書", short: "大先知", color: "#d35400" },          
+            ot_law: { name: "摩西五經", short: "摩西五經", color: "#3498db" },      
+            ot_history: { name: "歷史書 (舊約)", short: "舊約歷史", color: "#2ecc71" },    
+            ot_poetry: { name: "詩歌智慧書", short: "詩歌智慧", color: "#9b59b6" },        
+            ot_major: { name: "大先知書", short: "大先知", color: "#e67e22" },          
             ot_minor: { name: "小先知書", short: "小先知", color: "#f39c12" },          
-            nt_gospel: { name: "福音書", short: "福音書", color: "#f1c40f" }, 
+            nt_gospel: { name: "福音書", short: "福音書", color: "#1abc9c" }, 
             nt_history: { name: "歷史書 (新約)", short: "新約歷史", color: "#16a085" },    
-            nt_pauline: { name: "保羅書信", short: "保羅書信", color: "#c0392b" },        
+            nt_pauline: { name: "保羅書信", short: "保羅書信", color: "#e74c3c" },        
             nt_general: { name: "普通書信", short: "普通書信", color: "#7f8c8d" },        
-            nt_prophecy: { name: "預言書 (啟示錄)", short: "預言書", color: "#2c3e50" }          
+            nt_prophecy: { name: "預言書 (啟示錄)", short: "預言書", color: "#34495e" }          
         };
 
-        // Complete list of 66 books
         const books = [
             // OT Law
             { n: "創世記", a: "創", c: "ot_law" }, { n: "出埃及記", a: "出", c: "ot_law" },
@@ -401,9 +211,167 @@
             { n: "啟示錄", a: "啟", c: "nt_prophecy" }
         ];
 
-        // --- Book Details Database ---
-        // Note: For demonstration, key books are fully populated. 
-        // Others use a generic template to keep file size manageable.
+        // --- View State Management ---
+        const contentDiv = document.getElementById('content');
+        const breadcrumbDiv = document.getElementById('breadcrumb');
+
+        // State structure: { view: 'testament'|'category'|'bookList', data: any, categoryKey: string, testamentKey: string }
+        let history = [{ view: 'testament' }]; 
+
+        const testaments = {
+            OT: { name: "舊約聖經 (39 卷)", short: "舊約", count: 39, color: 'var(--ot-color)', categories: ['ot_law', 'ot_history', 'ot_poetry', 'ot_major', 'ot_minor'] },
+            NT: { name: "新約聖經 (27 卷)", short: "新約", count: 27, color: 'var(--nt-color)', categories: ['nt_gospel', 'nt_history', 'nt_pauline', 'nt_general', 'nt_prophecy'] }
+        };
+
+        // --- Core Rendering Functions ---
+
+        function updateBreadcrumb() {
+            if (history.length === 1) {
+                breadcrumbDiv.innerHTML = '<span class="font-semibold text-gray-700">選擇新舊約</span>';
+                return;
+            }
+
+            let html = `<button onclick="goBack()" class="text-blue-500 hover:text-blue-700 transition-colors mr-3 font-semibold">&larr; 返回</button>`;
+            
+            history.forEach((state, index) => {
+                if (index > 0) {
+                    html += `<span class="text-gray-400 mx-1">/</span>`;
+                }
+                
+                let label = '';
+                let clickAction = '';
+                
+                if (state.view === 'testament') {
+                    label = '首頁';
+                    clickAction = `renderTestamentView()`;
+                } else if (state.view === 'categoryList') {
+                    label = testaments[state.testamentKey].short;
+                    clickAction = `renderCategoryView('${state.testamentKey}')`;
+                } else if (state.view === 'bookList') {
+                    label = categories[state.categoryKey].short;
+                    clickAction = `renderBookListView('${state.testamentKey}', '${state.categoryKey}')`;
+                }
+
+                if (index < history.length - 1) {
+                    // Only make navigable if it's not the current view
+                    html += `<button onclick="${clickAction}" class="text-gray-700 hover:text-blue-500 transition-colors">${label}</button>`;
+                } else {
+                    html += `<span class="text-gray-900 font-semibold">${label}</span>`;
+                }
+            });
+
+            breadcrumbDiv.innerHTML = html;
+        }
+
+        function navigate(view, data, testamentKey = '', categoryKey = '') {
+            history.push({ view, data, testamentKey, categoryKey });
+            render(view, data, testamentKey, categoryKey);
+        }
+
+        function goBack() {
+            if (history.length > 1) {
+                history.pop();
+                const lastState = history[history.length - 1];
+                render(lastState.view, lastState.data, lastState.testamentKey, lastState.categoryKey, true);
+            }
+        }
+
+        function render(view, data, testamentKey = '', categoryKey = '', isBack = false) {
+            updateBreadcrumb();
+            
+            let html = '';
+            contentDiv.innerHTML = ''; // Clear previous content
+
+            if (view === 'testament') {
+                html = renderTestamentView();
+            } else if (view === 'categoryList') {
+                html = renderCategoryView(testamentKey);
+            } else if (view === 'bookList') {
+                html = renderBookListView(testamentKey, categoryKey);
+            }
+
+            contentDiv.innerHTML = html;
+        }
+
+        // Level 1: Testament View
+        function renderTestamentView() {
+            let html = '<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">';
+            
+            Object.keys(testaments).forEach(key => {
+                const t = testaments[key];
+                const bgClass = key === 'OT' ? 'bg-blue-600' : 'bg-green-600';
+                const hoverClass = key === 'OT' ? 'hover:bg-blue-700' : 'hover:bg-green-700';
+
+                html += `
+                    <button onclick="navigate('categoryList', null, '${key}')"
+                        class="${bgClass} ${hoverClass} text-white p-8 rounded-lg shadow-lg text-center transition-all-fast transform hover:scale-[1.02] active:scale-[0.98]">
+                        <div class="text-4xl font-black">${t.short}</div>
+                        <div class="text-lg mt-1">${t.name}</div>
+                        <div class="text-sm opacity-75 mt-2">共 ${t.count} 卷</div>
+                    </button>
+                `;
+            });
+
+            html += '</div>';
+            return html;
+        }
+
+        // Level 2: Category List View
+        function renderCategoryView(testamentKey) {
+            const t = testaments[testamentKey];
+            const catKeys = t.categories;
+            const booksCount = books.filter(b => catKeys.includes(b.c)).length;
+            
+            let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center text-gray-700">${t.name} (${booksCount} 卷)</h2>`;
+            html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">';
+
+            catKeys.forEach(key => {
+                const c = categories[key];
+                const count = books.filter(b => b.c === key).length;
+                
+                html += `
+                    <button onclick="navigate('bookList', null, '${testamentKey}', '${key}')"
+                        style="background-color: ${c.color};"
+                        class="text-white p-4 rounded-lg shadow-md text-left transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-[${c.color}]">
+                        <div class="text-xl font-bold">${c.short}</div>
+                        <div class="text-sm opacity-90 mt-1">${c.name}</div>
+                        <div class="text-xs mt-2 opacity-80">${count} 卷</div>
+                    </button>
+                `;
+            });
+
+            html += '</div>';
+            return html;
+        }
+
+        // Level 3: Book List View
+        function renderBookListView(testamentKey, categoryKey) {
+            const c = categories[categoryKey];
+            const t = testaments[testamentKey];
+            const filteredBooks = books.filter(b => b.c === categoryKey);
+            
+            let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center" style="color: ${c.color};">${t.short} / ${c.name} (${filteredBooks.length} 卷)</h2>`;
+            html += '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">';
+
+            filteredBooks.forEach(book => {
+                const subTag = book.sub ? `<span class="text-xs ml-1 bg-white bg-opacity-20 px-2 rounded-full font-normal">${book.sub}</span>` : '';
+                
+                html += `
+                    <button onclick="openBookDetail('${book.n}', '${book.c}')"
+                        style="background-color: ${c.color};"
+                        class="text-white p-3 rounded-lg shadow text-center transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] flex flex-col justify-center items-center">
+                        <div class="text-2xl font-black">${book.a}</div>
+                        <div class="text-sm font-semibold">${book.n} ${subTag}</div>
+                    </button>
+                `;
+            });
+
+            html += '</div>';
+            return html;
+        }
+
+        // --- Level 4: Detail Modal Functions ---
+
         const bookDetails = {
             "創世記": {
                 theme: "萬物的起源與神揀選以色列人的開始。",
@@ -435,136 +403,32 @@
                 outline: "1. 榮耀基督的異象 (1章)\n2. 給七教會的信 (2-3章)\n3. 天上的敬拜與七印 (4-7章)\n4. 七號的審判 (8-11章)\n5. 屬靈的爭戰 (12-14章)\n6. 七碗的審判與巴比倫傾倒 (15-18章)\n7. 基督再來與千禧年 (19-20章)\n8. 新天新地 (21-22章)",
                 conclusion: "這是聖經的結局。神徹底擊敗撒但，除去罪惡與死亡。聖城新耶路撒冷降臨，神與人同住。主要信息是：主必快來，信徒當至死忠心。"
             }
+            // Add other books here using the same format
         };
 
-        // Helper function to get details (uses generic data if specific data not found)
-        function getBookDetail(name, category) {
+        function getBookDetail(name) {
             if (bookDetails[name]) {
                 return bookDetails[name];
             } else {
-                // Generic Template for demo purposes
                 return {
-                    theme: `探討${name}在神救贖計畫中的獨特地位。`,
-                    background: "作者與寫作年代詳見聖經導論。主要背景涉及當時以色列或教會面臨的特定歷史情境。",
+                    theme: `探討 ${name} 在神救贖計畫中的獨特地位。`,
+                    background: "此書卷的詳細資料正在補充中。主要背景涉及當時以色列或教會面臨的特定歷史情境。",
                     outline: "1. 書卷引言\n2. 主要敘事或論述發展\n3. 核心神學信息\n4. 結語與勸勉",
-                    conclusion: `${name}啟示了神的屬性，並對當時及現代信徒發出重要的屬靈挑戰。（註：此為示範資料，完整內容建置中）`
+                    conclusion: `${name} 啟示了神的屬性，並對當時及現代信徒發出重要的屬靈挑戰。（註：此為示範資料，完整內容建置中，您可以回到 GitHub 編輯此處內容。）`
                 };
             }
         }
 
-        // --- App Logic ---
-        const svgNS = "http://www.w3.org/2000/svg";
-        const container = document.getElementById('svg-container');
-        const legendContainer = document.getElementById('legend-container');
-        const modal = document.getElementById('detail-modal');
-
-        // Layout Config
-        const boxWidth = 90;
-        const boxHeight = 55;
-        const gap = 8;
-        const labelWidth = 110; 
-        const rowHeight = boxHeight + gap;
-        
-        const rows = [
-            { id: "row1", label: "摩西五經", cats: ["ot_law"] },
-            { id: "row2", label: "舊約歷史", cats: ["ot_history"] },
-            { id: "row3", label: "詩歌/大先知", cats: ["ot_poetry", "ot_major"] },
-            { id: "row4", label: "小先知書", cats: ["ot_minor"] },
-            { id: "spacer", type: "spacer" }, 
-            { id: "row5", label: "福音/歷史", cats: ["nt_gospel", "nt_history"] },
-            { id: "row6", label: "保羅書信", cats: ["nt_pauline"] },
-            { id: "row7", label: "普通/預言", cats: ["nt_general", "nt_prophecy"] },
-        ];
-
-        const totalSvgWidth = 1400;
-        let totalY = 20;
-        rows.forEach(r => {
-            if(r.type === 'spacer') totalY += 30;
-            else totalY += rowHeight + 10;
-        });
-
-        const svg = document.createElementNS(svgNS, "svg");
-        svg.setAttribute("viewBox", `0 0 ${totalSvgWidth} ${totalY + 20}`);
-        svg.style.width = "100%";
-        svg.style.height = "auto";
-        container.appendChild(svg);
-
-        // --- 1. Render Controls ---
-        let activeFilter = null;
-
-        function toggleFilter(key) {
-            const btns = document.querySelectorAll('.legend-btn');
-            
-            if (activeFilter === key) {
-                activeFilter = null;
-                btns.forEach(b => {
-                    b.classList.remove('active');
-                    b.classList.remove('dimmed');
-                });
-                updateSvgVisibility();
-            } else {
-                activeFilter = key;
-                btns.forEach(b => {
-                    if (b.dataset.key === key) {
-                        b.classList.add('active');
-                        b.classList.remove('dimmed');
-                    } else {
-                        b.classList.remove('active');
-                        b.classList.add('dimmed');
-                    }
-                });
-                updateSvgVisibility();
-            }
-        }
-
-        function updateSvgVisibility() {
-            const groups = document.querySelectorAll('.book-group');
-            groups.forEach(g => {
-                const rect = g.querySelector('.book-rect');
-                const abbr = g.querySelector('.book-abbr');
-                const full = g.querySelector('.book-full');
-                const subTag = g.querySelector('.sub-tag-rect');
-                const subText = g.querySelector('.sub-tag-text');
-                const cat = g.dataset.cat;
-
-                if (activeFilter === null || activeFilter === cat) {
-                    rect.style.fillOpacity = '1';
-                    rect.style.filter = 'none';
-                    abbr.style.opacity = '1';
-                    full.style.opacity = '1';
-                    if(subTag) subTag.style.opacity = '1';
-                    if(subText) subText.style.opacity = '1';
-                } else {
-                    rect.style.fillOpacity = '0.1'; 
-                    rect.style.filter = 'grayscale(100%)';
-                    abbr.style.opacity = '0.2';
-                    full.style.opacity = '0.2';
-                    if(subTag) subTag.style.opacity = '0.1';
-                    if(subText) subText.style.opacity = '0.1';
-                }
-            });
-        }
-
-        Object.keys(categories).forEach(key => {
-            const cat = categories[key];
-            const btn = document.createElement('button');
-            btn.className = 'legend-btn';
-            btn.textContent = cat.short;
-            btn.style.backgroundColor = cat.color;
-            btn.dataset.key = key;
-            btn.onclick = () => toggleFilter(key);
-            legendContainer.appendChild(btn);
-        });
-
-        // --- 2. Open Modal Logic ---
-        function openBookDetail(book) {
-            const details = getBookDetail(book.n, book.c);
-            const catInfo = categories[book.c];
+        function openBookDetail(bookName, categoryKey) {
+            const details = getBookDetail(bookName);
+            const bookInfo = books.find(b => b.n === bookName);
+            const catInfo = categories[categoryKey];
+            const modal = document.getElementById('detail-modal');
 
             // Populate Header
-            document.getElementById('m-title').textContent = book.n;
-            const catSpan = document.getElementById('m-category');
-            catSpan.textContent = catInfo.name + (book.sub ? ` (${book.sub})` : "");
+            document.getElementById('m-title').textContent = bookName;
+            const subText = bookInfo.sub ? ` (${bookInfo.sub})` : "";
+            document.getElementById('m-category').textContent = catInfo.name + subText;
             document.getElementById('modal-header').style.backgroundColor = catInfo.color;
 
             // Populate Body
@@ -580,7 +444,7 @@
                 </div>
                 <div class="detail-section">
                     <div class="detail-title">3. 各段大綱與摘要</div>
-                    <div class="detail-content">${details.outline}</div>
+                    <div class="detail-content">${details.outline.replace(/\n/g, '<br>')}</div>
                 </div>
                 <div class="detail-section">
                     <div class="detail-title">4. 結論</div>
@@ -590,119 +454,25 @@
 
             // Open Modal
             modal.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling body when modal is open
         }
 
         function closeModal() {
-            modal.classList.remove('open');
+            document.getElementById('detail-modal').classList.remove('open');
+            document.body.style.overflow = '';
         }
-
-        // Close modal on outside click
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeModal();
-            }
-        });
-
-        // --- 3. Render SVG Content ---
-        let currentY = 20;
-
-        rows.forEach(row => {
-            if (row.type === 'spacer') {
-                const line = document.createElementNS(svgNS, "line");
-                line.setAttribute("x1", 20);
-                line.setAttribute("y1", currentY + 15);
-                line.setAttribute("x2", totalSvgWidth - 20);
-                line.setAttribute("y2", currentY + 15);
-                line.setAttribute("class", "section-line");
-                svg.appendChild(line);
-                currentY += 30;
-                return;
-            }
-
-            const label = document.createElementNS(svgNS, "text");
-            label.setAttribute("x", labelWidth - 15);
-            label.setAttribute("y", currentY + boxHeight/2 + 2);
-            label.setAttribute("class", "section-label");
-            label.textContent = row.label;
-            svg.appendChild(label);
-
-            let currentX = labelWidth;
-            const booksInRow = books.filter(b => row.cats.includes(b.c));
+        
+        // Initial Render
+        document.addEventListener('DOMContentLoaded', () => {
+            render('testament');
             
-            booksInRow.forEach((book, idx) => {
-                if (idx > 0 && booksInRow[idx-1].c !== book.c) {
-                    currentX += 25; 
+            // Close modal on outside click
+            document.getElementById('detail-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'detail-modal') {
+                    closeModal();
                 }
-
-                const g = document.createElementNS(svgNS, "g");
-                g.setAttribute("class", "book-group");
-                g.dataset.cat = book.c;
-
-                // Rect
-                const rect = document.createElementNS(svgNS, "rect");
-                rect.setAttribute("x", currentX);
-                rect.setAttribute("y", currentY);
-                rect.setAttribute("width", boxWidth);
-                rect.setAttribute("height", boxHeight);
-                rect.setAttribute("rx", 6);
-                rect.setAttribute("fill", categories[book.c].color);
-                rect.setAttribute("class", "book-rect");
-                g.appendChild(rect);
-
-                // Sub-category Badge
-                if (book.sub) {
-                    const badgeW = 36;
-                    const badgeH = 14;
-                    const badgeRect = document.createElementNS(svgNS, "rect");
-                    badgeRect.setAttribute("x", currentX + boxWidth - badgeW);
-                    badgeRect.setAttribute("y", currentY);
-                    badgeRect.setAttribute("width", badgeW);
-                    badgeRect.setAttribute("height", badgeH);
-                    badgeRect.setAttribute("rx", 4);
-                    badgeRect.setAttribute("class", "sub-tag-rect");
-                    g.appendChild(badgeRect);
-
-                    const badgeText = document.createElementNS(svgNS, "text");
-                    badgeText.setAttribute("x", currentX + boxWidth - badgeW/2);
-                    badgeText.setAttribute("y", currentY + 10);
-                    badgeText.setAttribute("text-anchor", "middle");
-                    badgeText.setAttribute("class", "sub-tag-text");
-                    badgeText.textContent = book.sub;
-                    g.appendChild(badgeText);
-                }
-
-                // Abbreviation
-                const textAbbr = document.createElementNS(svgNS, "text");
-                textAbbr.setAttribute("x", currentX + boxWidth/2);
-                textAbbr.setAttribute("y", currentY + 28); 
-                textAbbr.setAttribute("text-anchor", "middle");
-                textAbbr.setAttribute("class", "book-abbr");
-                textAbbr.textContent = book.a;
-                g.appendChild(textAbbr);
-
-                // Full Name
-                const textFull = document.createElementNS(svgNS, "text");
-                textFull.setAttribute("x", currentX + boxWidth/2);
-                textFull.setAttribute("y", currentY + 46); 
-                textFull.setAttribute("text-anchor", "middle");
-                textFull.setAttribute("class", "book-full");
-                textFull.textContent = book.n;
-                g.appendChild(textFull);
-
-                svg.appendChild(g);
-
-                // Click Event for Modal
-                g.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openBookDetail(book);
-                });
-
-                currentX += boxWidth + gap;
             });
-
-            currentY += rowHeight + 10;
         });
-
     </script>
 </body>
 </html>
