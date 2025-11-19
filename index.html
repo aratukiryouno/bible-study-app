@@ -138,27 +138,253 @@
             { n: "啟示錄", a: "啟", c: "nt_prophecy" }
         ];
 
-        // --- 2. Detailed Database (Expanded) ---
+        // --- 2. Detailed Database (Full 66 Books) ---
         const bookDetails = {
             // --- 摩西五經 ---
             "創世記": {
                 theme: "萬物的起源與神揀選的開始。",
-                background: "摩西寫於曠野漂流時期。面對周圍敬拜多神的迦南文化，摩西教導新一代以色列人：耶和華是獨一的創造主，也是信守與亞伯拉罕之約的神。",
-                outline: "1. 上古歷史 (1:1-11:32)：創造、墮落、洪水、巴別塔。\n2. 亞伯拉罕生平 (12:1-25:18)：呼召與立約。\n3. 以撒生平 (25:19-26:35)：承接應許。\n4. 雅各生平 (27:1-36:43)：以色列十二支派起源。\n5. 約瑟生平 (37:1-50:26)：神保守選民於埃及。",
+                background: "摩西寫於曠野漂流時期。教導新一代以色列人：耶和華是獨一的創造主，也是信守與亞伯拉罕之約的神。",
+                outline: "1. 上古歷史 (1:1-11:32)\n2. 亞伯拉罕生平 (12:1-25:18)\n3. 以撒生平 (25:19-26:35)\n4. 雅各生平 (27:1-36:43)\n5. 約瑟生平 (37:1-50:26)",
                 conclusion: "從「起初神創造」到「棺材停在埃及」，啟示了人的敗壞與神救贖計畫的展開。"
             },
             "出埃及記": {
                 theme: "救贖、立約與神的同在。",
-                background: "以色列人在埃及受奴役，神興起摩西將他們救出。背景涉及埃及強大的帝國勢力與法老的剛硬。重點在於西奈山之約與會幕的建立。",
+                background: "以色列人在埃及為奴，神興起摩西救贖他們。重點在於西奈山之約與會幕的建立。",
                 outline: "1. 在埃及為奴與神興起摩西 (1:1-4:31)\n2. 十災與逾越節 (5:1-13:16)\n3. 過紅海與曠野路 (13:17-18:27)\n4. 西奈山立約與十誡 (19:1-24:18)\n5. 會幕的啟示與建造 (25:1-40:38)",
-                conclusion: "神將百姓從為奴之家領出來，目的是要他們成為祭司的國度，並藉著會幕住在他們中間。"
+                conclusion: "神將百姓救出，是要他們成為祭司的國度，並藉著會幕住在他們中間。"
             },
-            // --- 新約：福音書 ---
+            "利未記": {
+                theme: "神的聖潔與子民的聖潔。",
+                background: "寫於西奈山下。神已住在會幕中，此書教導有罪的百姓如何藉著獻祭親近聖潔的神。",
+                outline: "1. 五種祭禮 (1:1-7:38)\n2. 祭司的設立 (8:1-10:20)\n3. 潔淨的條例 (11:1-15:33)\n4. 贖罪日 (16:1-34)\n5. 聖潔的百姓生活 (17:1-27:34)",
+                conclusion: "你們要聖潔，因為耶和華你們的神是聖潔的。"
+            },
+            "民數記": {
+                theme: "曠野的漂流與神的信實。",
+                background: "記載以色列人從西奈山到摩押平原的過程。因百姓的不信（探子事件），舊一代倒斃曠野。",
+                outline: "1. 在西奈山的準備 (1:1-10:10)\n2. 從西奈山到加低斯 (10:11-12:16)\n3. 加低斯的悖逆與漂流 (13:1-19:22)\n4. 從加低斯到摩押 (20:1-21:35)\n5. 在摩押平原的預備 (22:1-36:13)",
+                conclusion: "人的悖逆不能攔阻神的計畫，新一代終將進入應許之地。"
+            },
+            "申命記": {
+                theme: "重申律法與愛的順服。",
+                background: "摩西臨終前在摩押平原對新一代的遺訓。教導他們在進迦南後不可隨從外邦神，要盡心愛耶和華。",
+                outline: "1. 回顧歷史 (1:1-4:43)\n2. 重申律法與誡命 (4:44-26:19)\n3. 祝福與咒詛 (27:1-30:20)\n4. 摩西的交棒與離世 (31:1-34:12)",
+                conclusion: "聽啊以色列！耶和華我們神是獨一的主。你要盡心、盡性、盡力愛耶和華你的神。"
+            },
+            // --- 舊約歷史書 ---
+            "約書亞記": {
+                theme: "征服與得地為業。",
+                background: "接續申命記。約書亞帶領百姓過約旦河，透過神的爭戰（如耶利哥城）征服迦南地。",
+                outline: "1. 進入應許之地 (1:1-5:15)\n2. 征服迦南 (6:1-12:24)\n3. 分配土地 (13:1-21:45)\n4. 臨別贈言與更新盟約 (22:1-24:33)",
+                conclusion: "至於我和我家，我們必定事奉耶和華。"
+            },
+            "士師記": {
+                theme: "背道、受苦、呼求、拯救的循環。",
+                background: "約書亞死後，以色列沒有王。**社會背景**：支派間缺乏合一，迦南宗教（巴力）滲透。百姓行惡，神興起外族管教，百姓呼求，神興起士師拯救，如此循環。",
+                outline: "1. 不完全的征服 (1:1-3:6)\n2. 士師的循環歷史 (3:7-16:31)\n3. 宗教與道德的敗壞 (17:1-21:25)",
+                conclusion: "那時以色列中沒有王，各人任意而行。"
+            },
+            "路得記": {
+                theme: "救贖的愛。",
+                background: "發生在士師時代的饑荒年間。摩押女子路得因信投靠耶和華，波阿斯（大衛的曾祖父）履行至近親屬責任贖回土地。",
+                outline: "1. 歸回伯利恆 (1:1-22)\n2. 在田間拾取麥穗 (2:1-23)\n3. 請求救贖 (3:1-18)\n4. 締結良緣 (4:1-22)",
+                conclusion: "在外邦人與黑暗時代中，神默默預備大衛王的家譜。"
+            },
+            "撒母耳記上": {
+                theme: "從士師過渡到王國。",
+                background: "以色列人厭棄神作王，要求立人王。掃羅王因悖逆被廢，神膏立牧羊人大衛。",
+                outline: "1. 撒母耳的誕生與事奉 (1:1-7:17)\n2. 掃羅作王與被廢 (8:1-15:35)\n3. 大衛受膏與流亡 (16:1-31:13)",
+                conclusion: "聽命勝於獻祭。神看人是看內心。"
+            },
+            "撒母耳記下": {
+                theme: "大衛的興盛與患難。",
+                background: "大衛統一以色列，定都耶路撒冷。神與大衛立約。但因大衛犯姦淫與謀殺，導致家庭發生內亂（押沙龍叛變）。",
+                outline: "1. 大衛作猶大王 (1:1-4:12)\n2. 大衛作全以色列王 (5:1-10:19)\n3. 大衛的罪與苦果 (11:1-20:26)\n4. 附錄與詩歌 (21:1-24:25)",
+                conclusion: "即便君王失敗，神的大衛之約依然堅立。"
+            },
+            "列王紀上": {
+                theme: "王國的榮耀與分裂。",
+                background: "所羅門建殿，國勢達頂峰。但他晚年隨從外邦嬪妃拜偶像，導致國家在他死後分裂為北國以色列與南國猶大。以利亞先知對抗巴力崇拜。",
+                outline: "1. 所羅門的統治與建殿 (1:1-11:43)\n2. 王國分裂：羅波安與耶羅波安 (12:1-16:34)\n3. 以利亞的事奉 (17:1-22:53)",
+                conclusion: "順服耶和華帶來祝福，悖逆帶來分裂與審判。"
+            },
+            "列王紀下": {
+                theme: "兩國的衰敗與被擄。",
+                background: "北國諸王盡行耶和華眼中看為惡的事，終被亞述滅亡（西元前722年）。南國雖有希西家、約西亞復興，終因瑪拿西的罪被巴比倫滅亡（西元前586年）。",
+                outline: "1. 以利沙的事奉 (1:1-13:25)\n2. 南北國的歷史交織 (14:1-17:41)\n3. 南國獨存與滅亡 (18:1-25:30)",
+                conclusion: "神的審判臨到背約的百姓，耶路撒冷陷落。"
+            },
+            "歷代志上": {
+                theme: "神對大衛家的揀選（祭司觀點）。",
+                background: "寫於被擄歸回後。作者（傳統為以斯拉）為了鼓勵歸回的百姓，重述歷史，特別略去大衛的罪（如拔示巴事件），聚焦於聖殿的預備與敬拜。",
+                outline: "1. 家譜：從亞當到大衛 (1:1-9:44)\n2. 大衛的統治與建殿預備 (10:1-29:30)",
+                conclusion: "重點在於神對以色列的揀選與聖殿敬拜的中心地位。"
+            },
+            "歷代志下": {
+                theme: "聖殿的歷史與宗教改革。",
+                background: "接續上卷，聚焦南國猶大諸王，特別詳述那些「行耶和華眼中看為正」並進行宗教改革的君王（如希西家、約西亞）。",
+                outline: "1. 所羅門建殿與榮耀 (1:1-9:31)\n2. 猶大諸王的歷史 (10:1-36:23)",
+                conclusion: "以波斯王古列下詔重建聖殿結束，帶來復興的盼望。"
+            },
+            "以斯拉記": {
+                theme: "重建聖殿與重整信仰。",
+                background: "波斯帝國時期。所羅巴伯帶領第一批歸回重建聖殿（受阻後完成）。以斯拉帶領第二批歸回，教導律法並處理雜婚問題。",
+                outline: "1. 第一批歸回與重建聖殿 (1:1-6:22)\n2. 以斯拉歸回與宗教改革 (7:1-10:44)",
+                conclusion: "恢復聖殿敬拜與神話語的權威。"
+            },
+            "尼希米記": {
+                theme: "重建城牆與復興百姓。",
+                background: "波斯時期。尼希米作酒政，蒙王允准歸回重建耶路撒冷城牆。面對外敵（參巴拉）威嚇與內部貧富不均，他在52天內完成城牆。",
+                outline: "1. 重建城牆的工程 (1:1-7:73)\n2. 宣讀律法與立約 (8:1-10:39)\n3. 奉獻城牆與改革 (11:1-13:31)",
+                conclusion: "透過城牆分別為聖，透過律法回歸真神。"
+            },
+            "以斯帖記": {
+                theme: "神隱藏的護理與保守。",
+                background: "波斯王薛西斯（亞哈隨魯）時期，發生在書珊城。惡人哈曼圖謀滅絕猶太人。以斯帖王后違例見王，神逆轉局勢。",
+                outline: "1. 以斯帖被立為后 (1:1-2:23)\n2. 哈曼的陰謀 (3:1-5:14)\n3. 局勢的逆轉 (6:1-7:10)\n4. 猶太人的得救與普珥日 (8:1-10:3)",
+                conclusion: "全書未提神名，卻處處看見神掌權，保護祂的子民。"
+            },
+            // --- 詩歌智慧書 ---
+            "約伯記": {
+                theme: "義人受苦與神的主權。",
+                background: "可能發生在列祖時期。義人約伯在一日內失去所有。探討「人為何受苦」及「神是否公義」。",
+                outline: "1. 序言：天上的賭注 (1:1-2:13)\n2. 約伯與三友的辯論 (3:1-31:40)\n3. 以利戶的發言 (32:1-37:24)\n4. 神在旋風中回答 (38:1-42:6)\n5. 結局 (42:7-17)",
+                conclusion: "受苦是奧祕，人無法測透，唯有在神的主權面前降服與信靠。"
+            },
+            "詩篇": {
+                theme: "向神傾心吐意的禱告與讚美。",
+                background: "歷時千年的聖殿詩歌集。涵蓋讚美、哀歌、感恩、君王詩、智慧詩。",
+                outline: "1. 卷一 (1-41篇)\n2. 卷二 (42-72篇)\n3. 卷三 (73-89篇)\n4. 卷四 (90-106篇)\n5. 卷五 (107-150篇)",
+                conclusion: "凡有氣息的都要讚美耶和華。"
+            },
+            "箴言": {
+                theme: "敬畏耶和華是智慧的開端。",
+                background: "主要作者所羅門。教導年輕人如何在日常生活中（言語、錢財、交友、工作）運用屬神的智慧。",
+                outline: "1. 智慧的呼籲 (1:1-9:18)\n2. 所羅門的箴言 (10:1-22:16)\n3. 智者的言語 (22:17-24:34)\n4. 希西家謄錄的箴言 (25:1-29:27)\n5. 亞古珥與利慕伊勒的話 (30:1-31:31)",
+                conclusion: "智慧不僅是知識，更是對神的敬畏與順服。"
+            },
+            "傳道書": {
+                theme: "日光之下的虛空與日光之上的盼望。",
+                background: "作者所羅門（傳道者）。他在晚年反思榮華富貴，發現若沒有神，一切都是「虛空的虛空」。",
+                outline: "1. 萬事盡都虛空 (1:1-11)\n2. 體驗與觀察 (1:12-6:12)\n3. 智慧的勸勉 (7:1-12:8)\n4. 總結 (12:9-14)",
+                conclusion: "總意就是敬畏神，謹守祂的誡命，這是人所當盡的本分。"
+            },
+            "雅歌": {
+                theme: "良人與佳偶的愛情。",
+                background: "所羅門所寫。透過男女愛情描繪神與子民（或基督與教會）之間神聖、親密、獨一的愛。",
+                outline: "1. 相戀與渴慕 (1:1-2:7)\n2. 尋找與求婚 (2:8-3:5)\n3. 婚娶的行列 (3:6-5:1)\n4. 衝突與復合 (5:2-8:4)\n5. 愛情的堅貞 (8:5-14)",
+                conclusion: "愛情眾水不能息滅，大水也不能淹沒。"
+            },
+            // --- 大先知書 ---
+            "以賽亞書": {
+                theme: "審判與救贖（聖經的小縮影）。",
+                background: "以賽亞事奉於南國猶大（烏西雅至希西家年間）。**國際局勢**：亞述帝國興起，滅了北國，威脅南國。以賽亞警告百姓不可依靠埃及或亞述，單要依靠耶和華。",
+                outline: "1. 責備與審判（亞述背景）(1:1-39:8)\n2. 安慰與救贖（巴比倫背景）(40:1-66:24)：預言古列王與受苦的僕人。",
+                conclusion: "預言彌賽亞（受苦僕人）將擔當我們的憂患，帶來新天新地。"
+            },
+            "耶利米書": {
+                theme: "神對背約百姓的審判與新約的應許。",
+                background: "流淚的先知。事奉於猶大末期，親眼目睹耶路撒冷被巴比倫毀滅。**社會狀況**：君王百姓拜偶像、聽信假先知「平安了」的謊言。耶利米預言必被擄70年。",
+                outline: "1. 呼召與審判的宣告 (1:1-25:38)\n2. 與假先知及君王的衝突 (26:1-45:5)\n3. 對列國的審判 (46:1-51:64)\n4. 耶路撒冷陷落 (52:1-34)",
+                conclusion: "雖然審判必臨到，但神將與以色列家另立新約，將律法寫在心上。"
+            },
+            "耶利米哀歌": {
+                theme: "對錫安遭難的哀悼與神的誠實。",
+                background: "耶路撒冷淪陷後，耶利米看著被火焚燒的聖城與被殺的百姓，作詩哀悼。結構為五首輓歌。",
+                outline: "1. 耶路撒冷的淒涼 (1:1-22)\n2. 神發怒成就審判 (2:1-22)\n3. 受苦中的盼望 (3:1-66)\n4. 昔日榮耀與今日羞辱 (4:1-22)\n5. 求主回轉的禱告 (5:1-22)",
+                conclusion: "每早晨這都是新的；你的誠實極其廣大。"
+            },
+            "以西結書": {
+                theme: "神的榮耀離開與歸回。",
+                background: "以西結是被擄到巴比倫的祭司。**地點**：迦巴魯河邊。他用許多象徵性行動（如側臥、吃書卷）傳達信息。前半段預言耶路撒冷必亡（神的榮耀離開），後半段預言復興（枯骨復活、新聖殿）。",
+                outline: "1. 呼召與審判猶大 (1:1-24:27)\n2. 審判列國 (25:1-32:32)\n3. 復興與新聖殿 (33:1-48:35)",
+                conclusion: "城的名字必稱為「耶和華的所在」(Yahweh Shammah)。"
+            },
+            "但以理書": {
+                theme: "神在人的國中掌權。",
+                background: "被擄時期，但在巴比倫與波斯宮廷作高官。**局勢**：外邦強權更迭。透過解夢與異象，神啟示外邦列國（金像、四獸）終將被神永遠的國度取代。",
+                outline: "1. 歷史敘事：在外邦的見證 (1:1-6:28)：火窯、獅子坑。\n2. 先知異象：列國與末世 (7:1-12:13)：七十個七。",
+                conclusion: "至高者在人的國中掌權，神的國度永不敗壞。"
+            },
+            // --- 小先知書 ---
+            "何西阿書": {
+                theme: "神對不貞百姓不離不棄的愛。",
+                background: "北國以色列末期。**社會狀況**：物質繁榮但屬靈淫亂（拜金牛犢與巴力）。神命令先知娶淫婦歌蔑，象徵神娶了背道的以色列。",
+                outline: "1. 先知的婚姻：象徵神的愛 (1:1-3:5)\n2. 先知的信息：責備與呼籲 (4:1-14:9)",
+                conclusion: "我必聘你永遠歸我為妻。以色列啊，歸向耶和華吧！"
+            },
+            "約珥書": {
+                theme: "耶和華的日子。",
+                background: "猶大國遭遇空前的蝗災。先知以此預表「耶和華大而可畏的日子」即將臨到，呼籲百姓禁食悔改。",
+                outline: "1. 蝗災與呼籲悔改 (1:1-2:17)\n2. 應許聖靈澆灌與末日審判 (2:18-3:21)",
+                conclusion: "以後我要將我的靈澆灌凡有血氣的。"
+            },
+            "阿摩司書": {
+                theme: "神的公義與對罪的審判。",
+                background: "北國耶羅波安二世時期。**社會狀況**：經濟極度繁榮，但富人欺壓窮人，法庭屈枉正直，宗教儀式虛假。阿摩司是南國牧人，被差到北國發出獅子般的吼叫。",
+                outline: "1. 對列國與以色列的審判 (1:1-2:16)\n2. 責備以色列的罪 (3:1-6:14)\n3. 五個異象與復興應許 (7:1-9:15)",
+                conclusion: "惟願公平如大水滾滾，使公義如江河滔滔。"
+            },
+            "俄巴底亞書": {
+                theme: "以東的驕傲與受罰。",
+                background: "針對以東（以掃後代）。當耶路撒冷遭難時，以東人不僅袖手旁觀，甚至趁火打劫。神宣告他們的狂傲必被拉下。",
+                outline: "1. 以東的罪與刑罰 (1-14節)\n2. 耶和華的日子與雅各家的復興 (15-21節)",
+                conclusion: "國度就歸耶和華了。"
+            },
+            "約拿書": {
+                theme: "神的憐憫臨到萬邦。",
+                background: "亞述帝國首都尼尼微。亞述是極殘暴的仇敵。先知不願仇敵得救而逃跑，神透過大魚管教。尼尼微全城悔改。",
+                outline: "1. 約拿逃跑與被吞 (1:1-17)\n2. 魚腹中的禱告 (2:1-10)\n3. 尼尼微的悔改 (3:1-10)\n4. 約拿的發怒與神的教導 (4:1-11)",
+                conclusion: "我豈能不愛惜這大城呢？神願萬人得救。"
+            },
+            "彌迦書": {
+                theme: "公義的審判與彌賽亞的應許。",
+                background: "與以賽亞同時代，針對南北兩國。責備領袖如以此吃肉。預言耶路撒冷必如亂堆，但也預言彌賽亞將生於伯利恆。",
+                outline: "1. 審判臨到撒馬利亞與耶路撒冷 (1:1-3:12)\n2. 復興與彌賽亞君王 (4:1-5:15)\n3. 神的爭辯與赦罪之恩 (6:1-7:20)",
+                conclusion: "世人哪，耶和華已指示你何為善。他向你所要的是什麼呢？只要你行公義，好憐憫，存謙卑的心，與你的神同行。"
+            },
+            "那鴻書": {
+                theme: "尼尼微的傾覆。",
+                background: "約拿之後約一百年，尼尼微故態復萌，殘暴成性。那鴻宣告神必向亞述追討流人血的罪。",
+                outline: "1. 神的威嚴與審判 (1:1-15)\n2. 尼尼微被圍攻與毀滅 (2:1-3:19)",
+                conclusion: "耶和華是忌邪施報的神。亞述的傷痕無法醫治。"
+            },
+            "哈巴谷書": {
+                theme: "義人必因信得生。",
+                background: "巴比倫（迦勒底人）興起前夕。先知困惑：神為何容讓猶大罪惡？神回答將藉巴比倫審判。先知更困惑：神怎能用惡人審判義人？",
+                outline: "1. 先知的疑問與神的回答 (1:1-2:20)\n2. 先知的禱告與頌讚 (3:1-19)",
+                conclusion: "雖然無花果樹不發旺...我卻要因耶和華歡欣。主耶和華是我的力量。"
+            },
+            "西番雅書": {
+                theme: "耶和華憤怒的日子。",
+                background: "約西亞王改革前。猶大舉國拜偶像。先知宣告審判將如火除滅全地，但也應許存留「困苦貧寒」的餘數。",
+                outline: "1. 審判臨到猶大與全地 (1:1-18)\n2. 審判列國 (2:1-15)\n3. 耶路撒冷的罪與未來的復興 (3:1-20)",
+                conclusion: "神必在你中間因你歡欣喜樂，默然愛你。"
+            },
+            "哈該書": {
+                theme: "優先建造神的殿。",
+                background: "被擄歸回後。百姓只顧建造自己的房屋，任憑聖殿荒涼，導致生活缺乏。哈該呼籲百姓省察。",
+                outline: "1. 呼籲重建聖殿 (1:1-15)\n2. 後來的榮耀必大過先前的 (2:1-9)\n3. 給所羅巴伯的應許 (2:20-23)",
+                conclusion: "你們要省察自己的行為。萬軍之耶和華說：銀子是我的，金子也是我的。"
+            },
+            "撒迦利亞書": {
+                theme: "聖殿重建與彌賽亞的榮耀。",
+                background: "與哈該同時代。透過八個異象鼓勵百姓重建聖殿。後半段有許多關於彌賽亞（騎驢駒、被扎、擊打牧人）的預言。",
+                outline: "1. 八個夜間異象 (1:1-6:15)\n2. 禁食的問題 (7:1-8:23)\n3. 君王的來到與末世爭戰 (9:1-14:21)",
+                conclusion: "萬軍之耶和華說：不是倚靠勢力，不是倚靠才能，乃是倚靠我的靈方能成事。"
+            },
+            "瑪拉基書": {
+                theme: "神不變的愛與對形式主義的責備。",
+                background: "舊約最後一卷。聖殿雖已重建，但百姓熱心冷淡，獻瞎眼瘸腿的祭，祭司失職，十一奉獻不納，且隨意休妻。神與百姓進行七次辯論。",
+                outline: "1. 神對以色列的愛 (1:1-5)\n2. 責備祭司與百姓的罪 (1:6-2:16)\n3. 立約的使者與十一奉獻 (2:17-3:12)\n4. 義人與惡人的結局 (3:13-4:6)",
+                conclusion: "必有公義的日頭出現，其光線有醫治之能。看哪，耶和華大而可畏之日未到以前，我必差遣以利亞到你們那裡去。"
+            },
+            // --- 新約：福音書 (已完整) ---
             "馬太福音": {
                 theme: "耶穌是彌賽亞，天國的君王。",
-                background: "作者馬太（稅吏），主要對象是猶太人。書中引用超過60次舊約經文，證明耶穌應驗了先知的預言，是合法的大衛子孫。",
-                outline: "1. 王的降生與預備 (1:1-4:25)\n2. **登山寶訓** (5:1-7:29)\n3. 權能與差遣 (8:1-10:42)\n4. 天國的比喻 (11:1-13:52)\n5. 教會生活與寬恕 (13:53-18:35)\n6. 衝突與末世預言 (19:1-25:46)\n7. 受難與復活 (26:1-28:20)",
-                conclusion: "以「大使命」結束，君王擁有天上地下權柄，差派門徒使萬民作門徒。"
+                background: "作者馬太（稅吏），主要對象是猶太人。引用大量舊約證明耶穌應驗了預言。結構特色為「五大講論」。",
+                outline: "1. 王的降生與預備 (1:1-4:25)\n2. **【第一講論】登山寶訓** (5:1-7:29)\n3. 權能與神蹟 (8:1-9:38)\n4. **【第二講論】差遣門徒** (10:1-10:42)\n5. 王被拒絕 (11:1-12:50)\n6. **【第三講論】天國的比喻** (13:1-13:52)\n7. 傳道事工擴展 (13:53-17:27)\n8. **【第四講論】教會生活與寬恕** (18:1-18:35)\n9. 往耶路撒冷與衝突 (19:1-23:39)\n10. **【第五講論】末世預言** (24:1-25:46)\n11. 受難與復活 (26:1-28:20)",
+                conclusion: "結束於「大使命」(28:18-20)，君王已擁有天上地下所有權柄，差派門徒使萬民作門徒。"
             },
             "馬可福音": {
                 theme: "耶穌是受苦的僕人。",
@@ -184,7 +410,7 @@
                 outline: "1. 在耶路撒冷的見證 (1:1-7:60)\n2. 在猶太全地和撒馬利亞 (8:1-12:25)\n3. 直到地極：保羅的三次宣教旅程 (13:1-21:16)\n4. 保羅的受審與羅馬之行 (21:17-28:31)",
                 conclusion: "神的道興旺，沒有人能禁止。教會是聖靈工作的器皿。"
             },
-            // --- 新約：保羅書信 ---
+            // --- 新約：保羅書信 (已完整) ---
             "羅馬書": {
                 theme: "神的義：因信稱義的福音。",
                 background: "寫於哥林多。**【城市/教會】**：羅馬是帝國中心。教會由猶太與外邦信徒組成，因文化與律法觀點產生隔閡與定罪。保羅未曾去過羅馬，寫此信是為了闡明完整福音，化解分歧。",
@@ -263,7 +489,7 @@
                 outline: "1. 問安與感謝 (1-7節)\n2. 為阿尼西母求情 (8-21節)\n3. 結語 (22-25節)",
                 conclusion: "福音能轉化社會階級，帶來真實的和解。"
             },
-            // --- 新約：普通書信 ---
+            // --- 新約：普通書信 (已完整) ---
             "希伯來書": {
                 theme: "基督超越一切，更美的中保。",
                 background: "寫給受逼迫想回到猶太教的猶太基督徒。**【教會問題】**：因受苦難，信徒想放棄基督，重回聖殿獻祭體系。作者論證基督比天使、摩西、亞倫更尊貴，是更美之約的中保。",
@@ -320,7 +546,7 @@
             }
         };
 
-        // --- 3. Helper Functions ---
+        // --- 3. Logic ---
         const contentDiv = document.getElementById('content');
         const breadcrumbDiv = document.getElementById('breadcrumb');
         let history = [{ view: 'testament' }]; 
@@ -342,7 +568,6 @@
                 if (state.view === 'testament') { label = '首頁'; clickAction = `renderTestamentView()`; }
                 else if (state.view === 'categoryList') { label = testaments[state.testamentKey].short; clickAction = `renderCategoryView('${state.testamentKey}')`; }
                 else if (state.view === 'bookList') { label = categories[state.categoryKey].short; clickAction = `renderBookListView('${state.testamentKey}', '${state.categoryKey}')`; }
-                
                 if (index < history.length - 1) html += `<button onclick="${clickAction}" class="text-gray-700 hover:text-blue-500 transition-colors">${label}</button>`;
                 else html += `<span class="text-gray-900 font-semibold">${label}</span>`;
             });
@@ -353,7 +578,6 @@
             history.push({ view, data, testamentKey, categoryKey });
             render(view, data, testamentKey, categoryKey);
         }
-
         function goBack() {
             if (history.length > 1) {
                 history.pop();
@@ -361,58 +585,46 @@
                 render(lastState.view, lastState.data, lastState.testamentKey, lastState.categoryKey, true);
             }
         }
-
         function render(view, data, testamentKey = '', categoryKey = '', isBack = false) {
             updateBreadcrumb();
-            let html = '';
-            contentDiv.innerHTML = ''; 
+            let html = ''; contentDiv.innerHTML = ''; 
             if (view === 'testament') html = renderTestamentView();
             else if (view === 'categoryList') html = renderCategoryView(testamentKey);
             else if (view === 'bookList') html = renderBookListView(testamentKey, categoryKey);
             contentDiv.innerHTML = html;
         }
-
         function renderTestamentView() {
             let html = '<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">';
             Object.keys(testaments).forEach(key => {
                 const t = testaments[key];
                 const bgClass = key === 'OT' ? 'bg-blue-600' : 'bg-green-600';
                 const hoverClass = key === 'OT' ? 'hover:bg-blue-700' : 'hover:bg-green-700';
-                html += `<button onclick="navigate('categoryList', null, '${key}')" class="${bgClass} ${hoverClass} text-white p-8 rounded-lg shadow-lg text-center transition-all-fast transform hover:scale-[1.02] active:scale-[0.98]">
-                    <div class="text-4xl font-black">${t.short}</div>
-                    <div class="text-lg mt-1">${t.name}</div>
-                    <div class="text-sm opacity-75 mt-2">共 ${t.count} 卷</div></button>`;
+                html += `<button onclick="navigate('categoryList', null, '${key}')" class="${bgClass} ${hoverClass} text-white p-8 rounded-lg shadow-lg text-center transition-all-fast transform hover:scale-[1.02] active:scale-[0.98]"><div class="text-4xl font-black">${t.short}</div><div class="text-lg mt-1">${t.name}</div><div class="text-sm opacity-75 mt-2">共 ${t.count} 卷</div></button>`;
             });
             html += '</div>';
             return html;
         }
-
         function renderCategoryView(testamentKey) {
             const t = testaments[testamentKey];
             const catKeys = t.categories;
             const booksCount = books.filter(b => catKeys.includes(b.c)).length;
-            let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center text-gray-700">${t.name} (${booksCount} 卷)</h2>`;
-            html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">';
+            let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center text-gray-700">${t.name} (${booksCount} 卷)</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">`;
             catKeys.forEach(key => {
                 const c = categories[key];
                 const count = books.filter(b => b.c === key).length;
-                html += `<button onclick="navigate('bookList', null, '${testamentKey}', '${key}')" style="background-color: ${c.color};" class="text-white p-4 rounded-lg shadow-md text-left transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-[${c.color}]">
-                    <div class="text-xl font-bold">${c.short}</div><div class="text-sm opacity-90 mt-1">${c.name}</div><div class="text-xs mt-2 opacity-80">${count} 卷</div></button>`;
+                html += `<button onclick="navigate('bookList', null, '${testamentKey}', '${key}')" style="background-color: ${c.color};" class="text-white p-4 rounded-lg shadow-md text-left transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-[${c.color}]"><div class="text-xl font-bold">${c.short}</div><div class="text-sm opacity-90 mt-1">${c.name}</div><div class="text-xs mt-2 opacity-80">${count} 卷</div></button>`;
             });
             html += '</div>';
             return html;
         }
-
         function renderBookListView(testamentKey, categoryKey) {
             const c = categories[categoryKey];
             const t = testaments[testamentKey];
             const filteredBooks = books.filter(b => b.c === categoryKey);
-            let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center" style="color: ${c.color};">${t.short} / ${c.name} (${filteredBooks.length} 卷)</h2>`;
-            html += '<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">';
+            let html = `<h2 class="text-xl font-bold mb-4 mt-2 text-center" style="color: ${c.color};">${t.short} / ${c.name} (${filteredBooks.length} 卷)</h2><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">`;
             filteredBooks.forEach(book => {
                 const subTag = book.sub ? `<span class="text-xs ml-1 bg-white bg-opacity-20 px-2 rounded-full font-normal">${book.sub}</span>` : '';
-                html += `<button onclick="openBookDetail('${book.n}', '${book.c}')" style="background-color: ${c.color};" class="text-white p-3 rounded-lg shadow text-center transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] flex flex-col justify-center items-center">
-                    <div class="text-2xl font-black">${book.a}</div><div class="text-sm font-semibold">${book.n} ${subTag}</div></button>`;
+                html += `<button onclick="openBookDetail('${book.n}', '${book.c}')" style="background-color: ${c.color};" class="text-white p-3 rounded-lg shadow text-center transition-all-fast transform hover:scale-[1.03] active:scale-[0.98] flex flex-col justify-center items-center"><div class="text-2xl font-black">${book.a}</div><div class="text-sm font-semibold">${book.n} ${subTag}</div></button>`;
             });
             html += '</div>';
             return html;
@@ -422,9 +634,9 @@
             if (bookDetails[name]) return bookDetails[name];
             return {
                 theme: `探討 ${name} 在神救贖計畫中的地位。`,
-                background: "（資料建置中）主要涉及當時的歷史情境與作者的寫作目的。",
+                background: "（資料補充中）主要涉及當時的歷史情境與作者的寫作目的。",
                 outline: "1. 引言 (1章)\n2. 主要內容 (2-N章)\n3. 結語 (最後一章)",
-                conclusion: "本書卷啟示了神對祂子民的心意。（您可以編輯程式碼來補充此處內容）"
+                conclusion: "本書卷啟示了神對祂子民的心意。"
             };
         }
 
@@ -446,12 +658,10 @@
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
-
         function closeModal() {
             document.getElementById('detail-modal').classList.remove('open');
             document.body.style.overflow = '';
         }
-        
         document.addEventListener('DOMContentLoaded', () => {
             render('testament');
             document.getElementById('detail-modal').addEventListener('click', (e) => {
